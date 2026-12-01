@@ -150,7 +150,7 @@
       "sponsor": "Tata Communications",
       "id": "73624",
       "preferred": 0,
-      "isp_id": "310547",
+      "isp_id": "285583",
       "https_functional": 1,
       "host": "ookla.fnm.as6453.net.prod.hosts.ooklaserver.net:8080",
       "hostname": "ookla.fnm.as6453.net",
@@ -170,7 +170,7 @@
       "sponsor": "Tata Communications",
       "id": "73629",
       "preferred": 0,
-      "isp_id": "310580",
+      "isp_id": "37733",
       "https_functional": 1,
       "host": "ookla.hk2.as6453.net.prod.hosts.ooklaserver.net:8080",
       "hostname": "ookla.hk2.as6453.net",
@@ -236,26 +236,6 @@
       "ip_address": {
         "A": "80.231.60.62",
         "AAAA": "2001:5a0:4e00:101::cee"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
-      "url": "http://ookla.mtt.as6453.net:8080/speedtest/upload.php",
-      "lat": "45.5019",
-      "lon": "-73.5674",
-      "name": "Montreal, QC",
-      "country": "Canada",
-      "cc": "CA",
-      "sponsor": "Tata Communications",
-      "id": "73620",
-      "preferred": 0,
-      "isp_id": "310556",
-      "https_functional": 1,
-      "host": "ookla.mtt.as6453.net.prod.hosts.ooklaserver.net:8080",
-      "hostname": "ookla.mtt.as6453.net",
-      "ip_address": {
-        "A": "66.198.161.133",
-        "AAAA": "2001:5a0:3604:3::1:54"
       },
       "ipv6_capable": "yes"
     },
@@ -369,7 +349,7 @@
       "sponsor": "Tata Communications",
       "id": "73626",
       "preferred": 0,
-      "isp_id": "311380",
+      "isp_id": "285668",
       "https_functional": 1,
       "host": "ookla.z3z.as6453.net.prod.hosts.ooklaserver.net:8080",
       "hostname": "ookla.z3z.as6453.net",
@@ -380,6 +360,6 @@
       "ipv6_capable": "yes"
     }
   ],
-  "total_servers": 19,
-  "updated_at": "2026-11-30T11:04:33.528254+05:30"
+  "total_servers": 18,
+  "updated_at": "2026-12-01T19:00:32.551611+05:30"
 }

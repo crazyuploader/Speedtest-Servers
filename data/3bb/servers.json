@@ -361,6 +361,26 @@
       "ipv6_capable": "yes"
     },
     {
+      "url": "http://speedtest-spk1.3bb.co.th:8080/speedtest/upload.php",
+      "lat": "13.5991",
+      "lon": "100.5998",
+      "name": "Samut Prakarn",
+      "country": "Thailand",
+      "cc": "TH",
+      "sponsor": "3BB",
+      "id": "23312",
+      "preferred": 0,
+      "isp_id": "42011",
+      "https_functional": 1,
+      "host": "speedtest-spk1.3bb.co.th.prod.hosts.ooklaserver.net:8080",
+      "hostname": "speedtest-spk1.3bb.co.th",
+      "ip_address": {
+        "A": "110.164.2.210",
+        "AAAA": "2403:6200:5::1:2"
+      },
+      "ipv6_capable": "yes"
+    },
+    {
       "url": "http://speedtest-skn1.3bb.co.th:8080/speedtest/upload.php",
       "lat": "13.5498",
       "lon": "100.2741",
@@ -501,6 +521,6 @@
       "ipv6_capable": "yes"
     }
   ],
-  "total_servers": 25,
-  "updated_at": "2026-11-30T11:03:03.654027+05:30"
+  "total_servers": 26,
+  "updated_at": "2026-12-01T18:58:57.486349+05:30"
 }

@@ -1,6 +1,26 @@
 {
   "servers": [
     {
+      "url": "http://speedtestwfd1.airtel.in:8080/speedtest/upload.php",
+      "lat": "12.9833",
+      "lon": "77.5833",
+      "name": "Bangalore",
+      "country": "India",
+      "cc": "IN",
+      "sponsor": "Bharti Airtel Ltd",
+      "id": "52216",
+      "preferred": 0,
+      "isp_id": "46101",
+      "https_functional": 1,
+      "host": "speedtestwfd1.airtel.in.prod.hosts.ooklaserver.net:8080",
+      "hostname": "speedtestwfd1.airtel.in",
+      "ip_address": {
+        "A": "61.246.208.226",
+        "AAAA": "2404:a800:3a00::3fb"
+      },
+      "ipv6_capable": "yes"
+    },
+    {
       "url": "http://speedtestgov1.airtel.in:8080/speedtest/upload.php",
       "lat": "23.2599",
       "lon": "77.4126",
@@ -56,7 +76,7 @@
       "hostname": "speedtestcal1.airtelbroadband.in",
       "ip_address": {
         "A": "122.187.99.102",
-        "AAAA": "2404:a800:3a00:207::43"
+        "AAAA": "2404:a800:3a00:207::42"
       },
       "ipv6_capable": "yes"
     },
@@ -167,7 +187,7 @@
       "sponsor": "Bharti Airtel Limited",
       "id": "58393",
       "preferred": 0,
-      "isp_id": "82287",
+      "isp_id": "46101",
       "https_functional": 1,
       "host": "speedtestjbl1.airtel.in.prod.hosts.ooklaserver.net:8080",
       "hostname": "speedtestjbl1.airtel.in",
@@ -187,7 +207,7 @@
       "sponsor": "Bharti Airtel Ltd",
       "id": "19889",
       "preferred": 0,
-      "isp_id": "82287",
+      "isp_id": "46101",
       "https_functional": 1,
       "host": "speedtestjpr1.airtel.in.prod.hosts.ooklaserver.net:8080",
       "hostname": "speedtestjpr1.airtel.in",
@@ -467,7 +487,7 @@
       "sponsor": "Bharti Airtel Ltd",
       "id": "64427",
       "preferred": 0,
-      "isp_id": "82287",
+      "isp_id": "46101",
       "https_functional": 1,
       "host": "speedtestrch1.airtel.in.prod.hosts.ooklaserver.net:8080",
       "hostname": "speedtestrch1.airtel.in",
@@ -558,6 +578,6 @@
       "ipv6_capable": "yes"
     }
   ],
-  "total_servers": 28,
-  "updated_at": "2026-11-30T11:03:18.900057+05:30"
+  "total_servers": 29,
+  "updated_at": "2026-12-01T18:59:16.486049+05:30"
 }
