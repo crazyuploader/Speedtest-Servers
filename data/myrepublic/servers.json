@@ -117,7 +117,7 @@
     {
       "url": "http://speedtest.kendari.myrepublic.net.id:8080/speedtest/upload.php",
       "lat": "-3.9907",
-      "lon": "106.6522",
+      "lon": "122.5086",
       "name": "Kendari",
       "country": "Indonesia",
       "cc": "ID",
@@ -439,5 +439,5 @@
     }
   ],
   "total_servers": 23,
-  "updated_at": "2026-12-03T01:03:02.070873+05:30"
+  "updated_at": "2026-12-04T04:38:05.669640+05:30"
 }
