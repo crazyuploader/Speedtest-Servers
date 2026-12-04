@@ -400,6 +400,25 @@
       "ipv6_capable": "no"
     },
     {
+      "url": "http://speedtest-csf.myrepublic.net.id:8080/speedtest/upload.php",
+      "lat": "-6.2615",
+      "lon": "106.8106",
+      "name": "South Jakarta",
+      "country": "Indonesia",
+      "cc": "ID",
+      "sponsor": "MyRepublic",
+      "id": "77199",
+      "preferred": 0,
+      "isp_id": "108000",
+      "https_functional": 1,
+      "host": "speedtest-csf.myrepublic.net.id.prod.hosts.ooklaserver.net:8080",
+      "hostname": "speedtest-csf.myrepublic.net.id",
+      "ip_address": {
+        "A": "36.50.150.41"
+      },
+      "ipv6_capable": "no"
+    },
+    {
       "url": "http://speedtest.surabaya.myrepublic.net.id:8080/speedtest/upload.php",
       "lat": "-7.2667",
       "lon": "112.7333",
@@ -438,6 +457,6 @@
       "ipv6_capable": "no"
     }
   ],
-  "total_servers": 23,
-  "updated_at": "2026-12-04T04:38:05.669640+05:30"
+  "total_servers": 24,
+  "updated_at": "2026-12-04T17:52:28.702705+05:30"
 }
