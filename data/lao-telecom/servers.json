@@ -1,6 +1,24 @@
 {
   "servers": [
     {
+      "url": "http://ooklaodx.laotel.com:8080/speedtest/upload.php",
+      "lat": "20.6907",
+      "lon": "101.9862",
+      "name": "Muang Xai",
+      "country": "Laos",
+      "cc": "LA",
+      "sponsor": "Lao Telecom",
+      "id": "45929",
+      "preferred": 0,
+      "isp_id": "4428",
+      "host": "ooklaodx.laotel.com:8080",
+      "hostname": "ooklaodx.laotel.com",
+      "ip_address": {
+        "A": "115.84.125.90"
+      },
+      "ipv6_capable": "no"
+    },
+    {
       "url": "http://ooklasvk.laotel.com:8080/speedtest/upload.php",
       "lat": "16.5721",
       "lon": "104.7687",
@@ -39,6 +57,6 @@
       "ipv6_capable": "no"
     }
   ],
-  "total_servers": 2,
-  "updated_at": "2026-12-04T17:52:15.656701+05:30"
+  "total_servers": 3,
+  "updated_at": "2026-12-05T11:02:20.919376+05:30"
 }
