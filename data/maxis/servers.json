@@ -21,22 +21,21 @@
       "ipv6_capable": "yes"
     },
     {
-      "url": "http://kkookla01.maxis.com.my:8080/speedtest/upload.php",
-      "lat": "5.9714",
-      "lon": "116.0953",
-      "name": "Kota Kinabalu",
+      "url": "http://sgbookla02.maxis.com.my:8080/speedtest/upload.php",
+      "lat": "3.1319",
+      "lon": "101.6841",
+      "name": "Kuala Lumpur",
       "country": "Malaysia",
       "cc": "MY",
       "sponsor": "Maxis",
-      "id": "54520",
+      "id": "49683",
       "preferred": 0,
       "isp_id": "17961",
-      "https_functional": 1,
-      "host": "kkookla01.maxis.com.my.prod.hosts.ooklaserver.net:8080",
-      "hostname": "kkookla01.maxis.com.my",
+      "host": "sgbookla02.maxis.com.my:8080",
+      "hostname": "sgbookla02.maxis.com.my",
       "ip_address": {
-        "A": "202.75.141.50",
-        "AAAA": "2001:d08:41:10::42"
+        "A": "202.75.141.115",
+        "AAAA": "2001:d08:10:500::103"
       },
       "ipv6_capable": "yes"
     },
@@ -141,5 +140,5 @@
     }
   ],
   "total_servers": 7,
-  "updated_at": "2026-12-06T10:41:53.339434+05:30"
+  "updated_at": "2026-12-07T11:06:35.137430+05:30"
 }
