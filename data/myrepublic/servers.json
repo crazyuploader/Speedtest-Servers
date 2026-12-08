@@ -77,6 +77,25 @@
       "ipv6_capable": "no"
     },
     {
+      "url": "http://speedtest.cibubur.myrepublic.net.id:8080/speedtest/upload.php",
+      "lat": "-6.3570",
+      "lon": "106.8820",
+      "name": "Cibubur",
+      "country": "Indonesia",
+      "cc": "ID",
+      "sponsor": "MyRepublic Indonesia",
+      "id": "77272",
+      "preferred": 0,
+      "isp_id": "108000",
+      "https_functional": 1,
+      "host": "speedtest.cibubur.myrepublic.net.id.prod.hosts.ooklaserver.net:8080",
+      "hostname": "speedtest.cibubur.myrepublic.net.id",
+      "ip_address": {
+        "A": "202.152.206.249"
+      },
+      "ipv6_capable": "no"
+    },
+    {
       "url": "http://speedtest.bali.myrepublic.net.id:8080/speedtest/upload.php",
       "lat": "-8.6500",
       "lon": "115.2167",
@@ -457,6 +476,6 @@
       "ipv6_capable": "no"
     }
   ],
-  "total_servers": 24,
-  "updated_at": "2026-12-07T11:06:43.037748+05:30"
+  "total_servers": 25,
+  "updated_at": "2026-12-08T14:47:59.817134+05:30"
 }

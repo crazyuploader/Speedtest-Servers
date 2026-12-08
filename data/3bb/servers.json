@@ -141,26 +141,6 @@
       "ipv6_capable": "yes"
     },
     {
-      "url": "http://speedtest-nma1.3bb.co.th:8080/speedtest/upload.php",
-      "lat": "14.9750",
-      "lon": "102.1000",
-      "name": "Nakhon Ratchasima",
-      "country": "Thailand",
-      "cc": "TH",
-      "sponsor": "3BB",
-      "id": "23377",
-      "preferred": 0,
-      "isp_id": "42011",
-      "https_functional": 1,
-      "host": "speedtest-nma1.3bb.co.th.prod.hosts.ooklaserver.net:8080",
-      "hostname": "speedtest-nma1.3bb.co.th",
-      "ip_address": {
-        "A": "110.164.3.246",
-        "AAAA": "2403:6200:ffff:fbff::f6a"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
       "url": "http://speedtest-nsn1.3bb.co.th:8080/speedtest/upload.php",
       "lat": "15.6987",
       "lon": "100.1200",
@@ -177,26 +157,6 @@
       "ip_address": {
         "A": "110.164.3.211",
         "AAAA": "2403:6200:ffff:fbff::fc2"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
-      "url": "http://speedtest-nrt1.3bb.co.th:8080/speedtest/upload.php",
-      "lat": "8.4325",
-      "lon": "99.9599",
-      "name": "Nakhon Si Thammarat",
-      "country": "Thailand",
-      "cc": "TH",
-      "sponsor": "3BB",
-      "id": "24507",
-      "preferred": 0,
-      "isp_id": "42011",
-      "https_functional": 1,
-      "host": "speedtest-nrt1.3bb.co.th.prod.hosts.ooklaserver.net:8080",
-      "hostname": "speedtest-nrt1.3bb.co.th",
-      "ip_address": {
-        "A": "110.164.3.236",
-        "AAAA": "2403:6200:ffff:fbff::fda"
       },
       "ipv6_capable": "yes"
     },
@@ -221,26 +181,6 @@
       "ipv6_capable": "yes"
     },
     {
-      "url": "http://speedtest-pte1.3bb.co.th:8080/speedtest/upload.php",
-      "lat": "14.0208",
-      "lon": "100.5250",
-      "name": "Pathum Thani",
-      "country": "Thailand",
-      "cc": "TH",
-      "sponsor": "3BB",
-      "id": "23295",
-      "preferred": 0,
-      "isp_id": "42011",
-      "https_functional": 1,
-      "host": "speedtest-pte1.3bb.co.th.prod.hosts.ooklaserver.net:8080",
-      "hostname": "speedtest-pte1.3bb.co.th",
-      "ip_address": {
-        "A": "110.164.2.211",
-        "AAAA": "2403:6200:5::1:3"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
       "url": "http://speedtest-ptn1.3bb.co.th:8080/speedtest/upload.php",
       "lat": "6.7618",
       "lon": "101.3233",
@@ -261,26 +201,6 @@
       "ipv6_capable": "yes"
     },
     {
-      "url": "http://speedtest-pbi1.3bb.co.th:8080/speedtest/upload.php",
-      "lat": "12.9649",
-      "lon": "99.6426",
-      "name": "Phetchaburi",
-      "country": "Thailand",
-      "cc": "TH",
-      "sponsor": "3BB",
-      "id": "26751",
-      "preferred": 0,
-      "isp_id": "42011",
-      "https_functional": 1,
-      "host": "speedtest-pbi1.3bb.co.th.prod.hosts.ooklaserver.net:8080",
-      "hostname": "speedtest-pbi1.3bb.co.th",
-      "ip_address": {
-        "A": "110.164.3.238",
-        "AAAA": "2403:6200:ffff:fbff::fea"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
       "url": "http://speedtest-pkt1.3bb.co.th:8080/speedtest/upload.php",
       "lat": "7.9739",
       "lon": "98.3439",
@@ -297,26 +217,6 @@
       "ip_address": {
         "A": "110.164.3.237",
         "AAAA": "2403:6200:ffff:fbff::fe2"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
-      "url": "http://speedtest-ryg1.3bb.co.th:8080/speedtest/upload.php",
-      "lat": "12.6814",
-      "lon": "101.2816",
-      "name": "Rayong",
-      "country": "Thailand",
-      "cc": "TH",
-      "sponsor": "3BB",
-      "id": "26897",
-      "preferred": 0,
-      "isp_id": "42011",
-      "https_functional": 1,
-      "host": "speedtest-ryg1.3bb.co.th.prod.hosts.ooklaserver.net:8080",
-      "hostname": "speedtest-ryg1.3bb.co.th",
-      "ip_address": {
-        "A": "110.164.3.239",
-        "AAAA": "2403:6200:ffff:fbff::ff2"
       },
       "ipv6_capable": "yes"
     },
@@ -357,86 +257,6 @@
       "ip_address": {
         "A": "110.164.2.210",
         "AAAA": "2403:6200:5::1:2"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
-      "url": "http://speedtest-skn1.3bb.co.th:8080/speedtest/upload.php",
-      "lat": "13.5498",
-      "lon": "100.2741",
-      "name": "Samut Sakhon",
-      "country": "Thailand",
-      "cc": "TH",
-      "sponsor": "3BB",
-      "id": "29053",
-      "preferred": 0,
-      "isp_id": "42011",
-      "https_functional": 1,
-      "host": "speedtest-skn1.3bb.co.th.prod.hosts.ooklaserver.net:8080",
-      "hostname": "speedtest-skn1.3bb.co.th",
-      "ip_address": {
-        "A": "110.164.3.229",
-        "AAAA": "2403:6200:ffff:fbff::f3a"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
-      "url": "http://speedtest-sri1.3bb.co.th:8080/speedtest/upload.php",
-      "lat": "14.5289",
-      "lon": "100.9101",
-      "name": "Saraburi",
-      "country": "Thailand",
-      "cc": "TH",
-      "sponsor": "3BB",
-      "id": "26819",
-      "preferred": 0,
-      "isp_id": "42011",
-      "https_functional": 1,
-      "host": "speedtest-sri1.3bb.co.th.prod.hosts.ooklaserver.net:8080",
-      "hostname": "speedtest-sri1.3bb.co.th",
-      "ip_address": {
-        "A": "110.164.3.250",
-        "AAAA": "2403:6200:ffff:fbff::fa2"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
-      "url": "http://speedtest-hyi1.3bb.co.th:8080/speedtest/upload.php",
-      "lat": "7.1898",
-      "lon": "100.5954",
-      "name": "Songkhla",
-      "country": "Thailand",
-      "cc": "TH",
-      "sponsor": "3BB",
-      "id": "24408",
-      "preferred": 0,
-      "isp_id": "42011",
-      "https_functional": 1,
-      "host": "speedtest-hyi1.3bb.co.th.prod.hosts.ooklaserver.net:8080",
-      "hostname": "speedtest-hyi1.3bb.co.th",
-      "ip_address": {
-        "A": "110.164.3.208",
-        "AAAA": "2403:6200:ffff:fbff::f92"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
-      "url": "http://speedtest-sni1.3bb.co.th:8080/speedtest/upload.php",
-      "lat": "9.1342",
-      "lon": "99.3334",
-      "name": "Surat Thani",
-      "country": "Thailand",
-      "cc": "TH",
-      "sponsor": "3BB",
-      "id": "23990",
-      "preferred": 0,
-      "isp_id": "42011",
-      "https_functional": 1,
-      "host": "speedtest-sni1.3bb.co.th.prod.hosts.ooklaserver.net:8080",
-      "hostname": "speedtest-sni1.3bb.co.th",
-      "ip_address": {
-        "A": "110.164.3.222",
-        "AAAA": "2403:6200:ffff:fbff::f8a"
       },
       "ipv6_capable": "yes"
     },
@@ -501,6 +321,6 @@
       "ipv6_capable": "yes"
     }
   ],
-  "total_servers": 25,
-  "updated_at": "2026-12-07T11:05:35.054301+05:30"
+  "total_servers": 16,
+  "updated_at": "2026-12-08T14:46:50.807814+05:30"
 }
