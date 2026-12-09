@@ -39,6 +39,25 @@
       "ipv6_capable": "no"
     },
     {
+      "url": "http://speedtest.bandung.myrepublic.net.id:8080/speedtest/upload.php",
+      "lat": "-6.9167",
+      "lon": "107.6000",
+      "name": "Bandung",
+      "country": "Indonesia",
+      "cc": "ID",
+      "sponsor": "MyRepublic Indonesia",
+      "id": "77275",
+      "preferred": 0,
+      "isp_id": "108000",
+      "https_functional": 1,
+      "host": "speedtest.bandung.myrepublic.net.id.prod.hosts.ooklaserver.net:8080",
+      "hostname": "speedtest.bandung.myrepublic.net.id",
+      "ip_address": {
+        "A": "202.152.206.251"
+      },
+      "ipv6_capable": "no"
+    },
+    {
       "url": "http://speedtest.banjarmasin.myrepublic.net.id:8080/speedtest/upload.php",
       "lat": "-3.3200",
       "lon": "114.5925",
@@ -54,6 +73,43 @@
       "hostname": "speedtest.banjarmasin.myrepublic.net.id",
       "ip_address": {
         "A": "202.152.206.213"
+      },
+      "ipv6_capable": "no"
+    },
+    {
+      "url": "http://speedtest.bekasi.myrepublic.net.id:8080/speedtest/upload.php",
+      "lat": "-6.2349",
+      "lon": "106.9923",
+      "name": "Bekasi",
+      "country": "Indonesia",
+      "cc": "ID",
+      "sponsor": "MyRepublic Indonesia",
+      "id": "77293",
+      "preferred": 0,
+      "isp_id": "108000",
+      "https_functional": 1,
+      "host": "speedtest.bekasi.myrepublic.net.id.prod.hosts.ooklaserver.net:8080",
+      "hostname": "speedtest.bekasi.myrepublic.net.id",
+      "ip_address": {
+        "A": "36.50.150.44"
+      },
+      "ipv6_capable": "no"
+    },
+    {
+      "url": "http://speedtest.bogor.myrepublic.net.id:8080/speedtest/upload.php",
+      "lat": "-6.5966",
+      "lon": "106.7972",
+      "name": "Bogor",
+      "country": "Indonesia",
+      "cc": "ID",
+      "sponsor": "MyRepublic Indonesia",
+      "id": "77294",
+      "preferred": 0,
+      "isp_id": "108000",
+      "host": "speedtest.bogor.myrepublic.net.id:8080",
+      "hostname": "speedtest.bogor.myrepublic.net.id",
+      "ip_address": {
+        "A": "36.50.150.42"
       },
       "ipv6_capable": "no"
     },
@@ -111,6 +167,44 @@
       "hostname": "speedtest.bali.myrepublic.net.id",
       "ip_address": {
         "A": "202.152.206.245"
+      },
+      "ipv6_capable": "no"
+    },
+    {
+      "url": "http://speedtest.depok.myrepublic.net.id:8080/speedtest/upload.php",
+      "lat": "-6.4000",
+      "lon": "106.8186",
+      "name": "Depok",
+      "country": "Indonesia",
+      "cc": "ID",
+      "sponsor": "MyRepublic Indonesia",
+      "id": "77292",
+      "preferred": 0,
+      "isp_id": "108000",
+      "https_functional": 1,
+      "host": "speedtest.depok.myrepublic.net.id.prod.hosts.ooklaserver.net:8080",
+      "hostname": "speedtest.depok.myrepublic.net.id",
+      "ip_address": {
+        "A": "36.50.150.43"
+      },
+      "ipv6_capable": "no"
+    },
+    {
+      "url": "http://speedtest.ndc.myrepublic.net.id:8080/speedtest/upload.php",
+      "lat": "-6.2250",
+      "lon": "106.9004",
+      "name": "East Jakarta",
+      "country": "Indonesia",
+      "cc": "ID",
+      "sponsor": "MyRepublic Indonesia",
+      "id": "77276",
+      "preferred": 0,
+      "isp_id": "108000",
+      "https_functional": 1,
+      "host": "speedtest.ndc.myrepublic.net.id.prod.hosts.ooklaserver.net:8080",
+      "hostname": "speedtest.ndc.myrepublic.net.id",
+      "ip_address": {
+        "A": "158.140.186.10"
       },
       "ipv6_capable": "no"
     },
@@ -425,7 +519,7 @@
       "name": "South Jakarta",
       "country": "Indonesia",
       "cc": "ID",
-      "sponsor": "MyRepublic",
+      "sponsor": "MyRepublic Indonesia",
       "id": "77199",
       "preferred": 0,
       "isp_id": "108000",
@@ -476,6 +570,6 @@
       "ipv6_capable": "no"
     }
   ],
-  "total_servers": 25,
-  "updated_at": "2026-12-08T14:47:59.817134+05:30"
+  "total_servers": 30,
+  "updated_at": "2026-12-09T14:26:07.560142+05:30"
 }

@@ -91,7 +91,6 @@
       "id": "56338",
       "preferred": 0,
       "isp_id": "2434",
-      "https_functional": 1,
       "host": "stpun.tatatelebusiness.com:8080",
       "hostname": "stpun.tatatelebusiness.com",
       "ip_address": {
@@ -102,5 +101,5 @@
     }
   ],
   "total_servers": 5,
-  "updated_at": "2026-12-08T14:48:23.764313+05:30"
+  "updated_at": "2026-12-09T14:26:33.726991+05:30"
 }

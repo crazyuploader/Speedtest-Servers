@@ -1,6 +1,46 @@
 {
   "servers": [
     {
+      "url": "http://kpgookla01.maxis.com.my:8080/speedtest/upload.php",
+      "lat": "3.2140",
+      "lon": "101.6356",
+      "name": "Kepong",
+      "country": "Malaysia",
+      "cc": "MY",
+      "sponsor": "Maxis",
+      "id": "49656",
+      "preferred": 0,
+      "isp_id": "17961",
+      "https_functional": 1,
+      "host": "kpgookla01.maxis.com.my.prod.hosts.ooklaserver.net:8080",
+      "hostname": "kpgookla01.maxis.com.my",
+      "ip_address": {
+        "A": "202.75.141.34",
+        "AAAA": "2001:d08:12:500::102"
+      },
+      "ipv6_capable": "yes"
+    },
+    {
+      "url": "http://sgbookla02.maxis.com.my:8080/speedtest/upload.php",
+      "lat": "3.1319",
+      "lon": "101.6841",
+      "name": "Kuala Lumpur",
+      "country": "Malaysia",
+      "cc": "MY",
+      "sponsor": "Maxis",
+      "id": "49683",
+      "preferred": 0,
+      "isp_id": "17961",
+      "https_functional": 1,
+      "host": "sgbookla02.maxis.com.my.prod.hosts.ooklaserver.net:8080",
+      "hostname": "sgbookla02.maxis.com.my",
+      "ip_address": {
+        "A": "202.75.141.115",
+        "AAAA": "2001:d08:10:500::103"
+      },
+      "ipv6_capable": "yes"
+    },
+    {
       "url": "http://dingookla01.maxis.com.my:8080/speedtest/upload.php",
       "lat": "1.5600",
       "lon": "110.3450",
@@ -41,6 +81,46 @@
       "ipv6_capable": "yes"
     },
     {
+      "url": "http://kpgookla02.maxis.com.my:8080/speedtest/upload.php",
+      "lat": "3.1279",
+      "lon": "101.5945",
+      "name": "Petaling Jaya",
+      "country": "Malaysia",
+      "cc": "MY",
+      "sponsor": "Maxis",
+      "id": "49657",
+      "preferred": 0,
+      "isp_id": "17961",
+      "https_functional": 1,
+      "host": "kpgookla02.maxis.com.my.prod.hosts.ooklaserver.net:8080",
+      "hostname": "kpgookla02.maxis.com.my",
+      "ip_address": {
+        "A": "202.75.141.35",
+        "AAAA": "2001:d08:12:500::103"
+      },
+      "ipv6_capable": "yes"
+    },
+    {
+      "url": "http://shtookla02.maxis.com.my:8080/speedtest/upload.php",
+      "lat": "3.0733",
+      "lon": "101.5185",
+      "name": "Shah Alam",
+      "country": "Malaysia",
+      "cc": "MY",
+      "sponsor": "Maxis",
+      "id": "49573",
+      "preferred": 0,
+      "isp_id": "17961",
+      "https_functional": 1,
+      "host": "shtookla02.maxis.com.my.prod.hosts.ooklaserver.net:8080",
+      "hostname": "shtookla02.maxis.com.my",
+      "ip_address": {
+        "A": "202.75.141.42",
+        "AAAA": "2001:d08:11:500::102"
+      },
+      "ipv6_capable": "yes"
+    },
+    {
       "url": "http://speedtest.maxis.com.my:8080/speedtest/upload.php",
       "lat": "3.0567",
       "lon": "101.5851",
@@ -60,6 +140,6 @@
       "ipv6_capable": "no"
     }
   ],
-  "total_servers": 3,
-  "updated_at": "2026-12-08T14:47:50.852776+05:30"
+  "total_servers": 7,
+  "updated_at": "2026-12-09T14:25:58.471724+05:30"
 }
