@@ -106,7 +106,8 @@
       "id": "77294",
       "preferred": 0,
       "isp_id": "108000",
-      "host": "speedtest.bogor.myrepublic.net.id:8080",
+      "https_functional": 1,
+      "host": "speedtest.bogor.myrepublic.net.id.prod.hosts.ooklaserver.net:8080",
       "hostname": "speedtest.bogor.myrepublic.net.id",
       "ip_address": {
         "A": "36.50.150.42"
@@ -571,5 +572,5 @@
     }
   ],
   "total_servers": 30,
-  "updated_at": "2026-12-09T14:26:07.560142+05:30"
+  "updated_at": "2026-12-10T17:54:38.272504+05:30"
 }
