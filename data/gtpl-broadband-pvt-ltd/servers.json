@@ -130,7 +130,8 @@
       "id": "39272",
       "preferred": 0,
       "isp_id": "86204",
-      "host": "speedtest-nvs01.gtpl.net:8080",
+      "https_functional": 1,
+      "host": "speedtest-nvs01.gtpl.net.prod.hosts.ooklaserver.net:8080",
       "hostname": "speedtest-nvs01.gtpl.net",
       "ip_address": {
         "A": "103.21.163.14",
@@ -219,5 +220,5 @@
     }
   ],
   "total_servers": 11,
-  "updated_at": "2026-12-13T16:34:14.067586+05:30"
+  "updated_at": "2026-12-14T17:22:29.559553+05:30"
 }

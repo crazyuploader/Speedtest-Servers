@@ -21,6 +21,26 @@
       "ipv6_capable": "yes"
     },
     {
+      "url": "http://kkookla01.maxis.com.my:8080/speedtest/upload.php",
+      "lat": "5.9714",
+      "lon": "116.0953",
+      "name": "Kota Kinabalu",
+      "country": "Malaysia",
+      "cc": "MY",
+      "sponsor": "Maxis",
+      "id": "54520",
+      "preferred": 0,
+      "isp_id": "17961",
+      "https_functional": 1,
+      "host": "kkookla01.maxis.com.my.prod.hosts.ooklaserver.net:8080",
+      "hostname": "kkookla01.maxis.com.my",
+      "ip_address": {
+        "A": "202.75.141.50",
+        "AAAA": "2001:d08:41:10::42"
+      },
+      "ipv6_capable": "yes"
+    },
+    {
       "url": "http://sgbookla02.maxis.com.my:8080/speedtest/upload.php",
       "lat": "3.1319",
       "lon": "101.6841",
@@ -57,26 +77,6 @@
       "ip_address": {
         "A": "202.75.141.58",
         "AAAA": "2001:d08:40:10::42"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
-      "url": "http://speedtest.maxispeed.com.br:8080/speedtest/upload.php",
-      "lat": "-8.1362",
-      "lon": "-41.1417",
-      "name": "Paulistana",
-      "country": "Brazil",
-      "cc": "BR",
-      "sponsor": "MaxiSpeed",
-      "id": "21902",
-      "preferred": 0,
-      "isp_id": "157415",
-      "https_functional": 1,
-      "host": "speedtest.maxispeed.com.br.prod.hosts.ooklaserver.net:8080",
-      "hostname": "speedtest.maxispeed.com.br",
-      "ip_address": {
-        "A": "45.71.139.243",
-        "AAAA": "2804:44dc:a000::243"
       },
       "ipv6_capable": "yes"
     },
@@ -141,5 +141,5 @@
     }
   ],
   "total_servers": 7,
-  "updated_at": "2026-12-13T16:34:35.933706+05:30"
+  "updated_at": "2026-12-14T17:22:52.886475+05:30"
 }
