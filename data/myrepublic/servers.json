@@ -20,6 +20,25 @@
       "ipv6_capable": "no"
     },
     {
+      "url": "http://speedtest.tng.myrepublic.net.id:8080/speedtest/upload.php",
+      "lat": "-6.1993",
+      "lon": "106.4692",
+      "name": "Balaraja",
+      "country": "Indonesia",
+      "cc": "ID",
+      "sponsor": "MyRepublic Indonesia",
+      "id": "77360",
+      "preferred": 0,
+      "isp_id": "108000",
+      "https_functional": 1,
+      "host": "speedtest.tng.myrepublic.net.id.prod.hosts.ooklaserver.net:8080",
+      "hostname": "speedtest.tng.myrepublic.net.id",
+      "ip_address": {
+        "A": "103.129.173.40"
+      },
+      "ipv6_capable": "no"
+    },
+    {
       "url": "http://speedtest.balikpapan.myrepublic.net.id:8080/speedtest/upload.php",
       "lat": "-1.2635",
       "lon": "116.8279",
@@ -571,6 +590,6 @@
       "ipv6_capable": "no"
     }
   ],
-  "total_servers": 30,
-  "updated_at": "2026-12-16T16:15:32.251970+05:30"
+  "total_servers": 31,
+  "updated_at": "2026-12-17T09:39:38.118177+05:30"
 }

@@ -20,25 +20,6 @@
       "ipv6_capable": "no"
     },
     {
-      "url": "http://119.92.223.221:8080/speedtest/upload.php",
-      "lat": "10.2833",
-      "lon": "123.9000",
-      "name": "Cebu City",
-      "country": "Philippines",
-      "cc": "PH",
-      "sponsor": "PLDT",
-      "id": "7293",
-      "preferred": 0,
-      "isp_id": "259981",
-      "https_functional": 1,
-      "host": "119.92.223.221.prod.hosts.ooklaserver.net:8080",
-      "hostname": "119.92.223.221",
-      "ip_address": {
-        "A": "119.92.223.221"
-      },
-      "ipv6_capable": "no"
-    },
-    {
       "url": "http://119.92.238.90:8080/speedtest/upload.php",
       "lat": "13.9333",
       "lon": "121.6167",
@@ -134,6 +115,6 @@
       "ipv6_capable": "no"
     }
   ],
-  "total_servers": 7,
-  "updated_at": "2026-12-16T16:15:35.585308+05:30"
+  "total_servers": 6,
+  "updated_at": "2026-12-17T09:39:41.341319+05:30"
 }
