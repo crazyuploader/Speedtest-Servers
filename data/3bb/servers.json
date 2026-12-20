@@ -361,6 +361,26 @@
       "ipv6_capable": "yes"
     },
     {
+      "url": "http://speedtest-skn1.3bb.co.th:8080/speedtest/upload.php",
+      "lat": "13.5498",
+      "lon": "100.2741",
+      "name": "Samut Sakhon",
+      "country": "Thailand",
+      "cc": "TH",
+      "sponsor": "3BB",
+      "id": "29053",
+      "preferred": 0,
+      "isp_id": "42011",
+      "https_functional": 1,
+      "host": "speedtest-skn1.3bb.co.th.prod.hosts.ooklaserver.net:8080",
+      "hostname": "speedtest-skn1.3bb.co.th",
+      "ip_address": {
+        "A": "110.164.3.229",
+        "AAAA": "2403:6200:ffff:fbff::f3a"
+      },
+      "ipv6_capable": "yes"
+    },
+    {
       "url": "http://speedtest-sri1.3bb.co.th:8080/speedtest/upload.php",
       "lat": "14.5289",
       "lon": "100.9101",
@@ -481,6 +501,6 @@
       "ipv6_capable": "yes"
     }
   ],
-  "total_servers": 24,
-  "updated_at": "2026-12-19T08:55:21.858668+05:30"
+  "total_servers": 25,
+  "updated_at": "2026-12-20T08:34:36.974140+05:30"
 }
