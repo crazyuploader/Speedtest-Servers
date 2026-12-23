@@ -11,6 +11,7 @@
       "id": "70397",
       "preferred": 0,
       "isp_id": "93082",
+      "https_functional": 1,
       "host": "speed-node-blr.asianetdigital.net:8080",
       "hostname": "speed-node-blr.asianetdigital.net",
       "ip_address": {
@@ -30,6 +31,7 @@
       "id": "73163",
       "preferred": 0,
       "isp_id": "93082",
+      "https_functional": 1,
       "host": "speed-node-mas.asianetdigital.net:8080",
       "hostname": "speed-node-mas.asianetdigital.net",
       "ip_address": {
@@ -49,6 +51,7 @@
       "id": "29372",
       "preferred": 0,
       "isp_id": "93082",
+      "https_functional": 1,
       "host": "speed-node-cok.asianetdigital.net:8080",
       "hostname": "speed-node-cok.asianetdigital.net",
       "ip_address": {
@@ -88,6 +91,7 @@
       "id": "73036",
       "preferred": 0,
       "isp_id": "93082",
+      "https_functional": 1,
       "host": "speed-node-clt.asianetdigital.net:8080",
       "hostname": "speed-node-clt.asianetdigital.net",
       "ip_address": {
@@ -107,6 +111,7 @@
       "id": "39896",
       "preferred": 0,
       "isp_id": "93082",
+      "https_functional": 1,
       "host": "speed-node-slm.asianetdigital.net:8080",
       "hostname": "speed-node-slm.asianetdigital.net",
       "ip_address": {
@@ -137,5 +142,5 @@
     }
   ],
   "total_servers": 7,
-  "updated_at": "2026-12-22T10:31:51.258769+05:30"
+  "updated_at": "2026-12-23T09:48:32.412801+05:30"
 }
