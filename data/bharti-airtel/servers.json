@@ -76,7 +76,7 @@
       "hostname": "speedtestcal1.airtelbroadband.in",
       "ip_address": {
         "A": "122.187.99.102",
-        "AAAA": "2404:a800:3a00:207::41"
+        "AAAA": "2404:a800:3a00:207::43"
       },
       "ipv6_capable": "yes"
     },
@@ -578,5 +578,5 @@
     }
   ],
   "total_servers": 29,
-  "updated_at": "2026-12-26T09:32:17.566502+05:30"
+  "updated_at": "2026-12-27T09:15:38.775262+05:30"
 }

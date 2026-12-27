@@ -79,28 +79,8 @@
         "AAAA": "2001:ee0:2f06::76"
       },
       "ipv6_capable": "yes"
-    },
-    {
-      "url": "http://speedtest3.vtn.com.vn:8080/speedtest/upload.php",
-      "lat": "10.7500",
-      "lon": "106.6667",
-      "name": "Ho Chi Minh",
-      "country": "Vietnam",
-      "cc": "VN",
-      "sponsor": "VNPT-NET",
-      "id": "17758",
-      "preferred": 0,
-      "isp_id": "880",
-      "https_functional": 1,
-      "host": "speedtest3.vtn.com.vn.prod.hosts.ooklaserver.net:8080",
-      "hostname": "speedtest3.vtn.com.vn",
-      "ip_address": {
-        "A": "113.164.8.250",
-        "AAAA": "2001:ee0:2800:100:113:164:8:250"
-      },
-      "ipv6_capable": "yes"
     }
   ],
-  "total_servers": 5,
-  "updated_at": "2026-12-26T09:34:08.095086+05:30"
+  "total_servers": 4,
+  "updated_at": "2026-12-27T09:17:27.526563+05:30"
 }

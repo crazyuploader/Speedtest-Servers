@@ -161,6 +161,26 @@
       "ipv6_capable": "yes"
     },
     {
+      "url": "http://speedtest.hkg.fdcservers.net:8080/speedtest/upload.php",
+      "lat": "22.2500",
+      "lon": "114.1667",
+      "name": "Hong Kong",
+      "country": "Hong Kong",
+      "cc": "HK",
+      "sponsor": "fdcservers.net",
+      "id": "28912",
+      "preferred": 0,
+      "isp_id": "27716",
+      "https_functional": 1,
+      "host": "speedtest.hkg.fdcservers.net:8080",
+      "hostname": "speedtest.hkg.fdcservers.net",
+      "ip_address": {
+        "A": "50.7.251.4",
+        "AAAA": "2001:49f0:d0da::4"
+      },
+      "ipv6_capable": "yes"
+    },
+    {
       "url": "http://speedtest.khv.fdcservers.net:8080/speedtest/upload.php",
       "lat": "48.4770",
       "lon": "135.0941",
@@ -176,6 +196,26 @@
       "ip_address": {
         "A": "66.90.93.4",
         "AAAA": "2001:49f0:d104::4"
+      },
+      "ipv6_capable": "yes"
+    },
+    {
+      "url": "http://speedtest.lis.fdcservers.net:8080/speedtest/upload.php",
+      "lat": "38.7000",
+      "lon": "-9.1833",
+      "name": "Lisbon",
+      "country": "Portugal",
+      "cc": "PT",
+      "sponsor": "fdcservers.net",
+      "id": "34265",
+      "preferred": 0,
+      "isp_id": "27716",
+      "https_functional": 1,
+      "host": "speedtest.lis.fdcservers.net:8080",
+      "hostname": "speedtest.lis.fdcservers.net",
+      "ip_address": {
+        "A": "50.7.43.4",
+        "AAAA": "2001:49f0:d0ed::4"
       },
       "ipv6_capable": "yes"
     },
@@ -219,6 +259,26 @@
       "ipv6_capable": "yes"
     },
     {
+      "url": "http://speedtest.mad.fdcservers.net:8080/speedtest/upload.php",
+      "lat": "40.4000",
+      "lon": "-3.6833",
+      "name": "Madrid",
+      "country": "Spain",
+      "cc": "ES",
+      "sponsor": "fdcservers.net",
+      "id": "9933",
+      "preferred": 0,
+      "isp_id": "27716",
+      "https_functional": 1,
+      "host": "speedtest.mad.fdcservers.net:8080",
+      "hostname": "speedtest.mad.fdcservers.net",
+      "ip_address": {
+        "A": "50.7.31.242",
+        "AAAA": "2001:49f0:d01e:e::4"
+      },
+      "ipv6_capable": "yes"
+    },
+    {
       "url": "http://speedtest.mia.fdcservers.net:8080/speedtest/upload.php",
       "lat": "25.7878",
       "lon": "-80.2242",
@@ -235,6 +295,26 @@
       "ip_address": {
         "A": "50.7.48.12",
         "AAAA": "2001:49f0:d13b::10"
+      },
+      "ipv6_capable": "yes"
+    },
+    {
+      "url": "http://speedtest.dme.fdcservers.net:8080/speedtest/upload.php",
+      "lat": "55.7517",
+      "lon": "37.6178",
+      "name": "Moscow",
+      "country": "Russia",
+      "cc": "RU",
+      "sponsor": "fdcservers.net",
+      "id": "46685",
+      "preferred": 0,
+      "isp_id": "70159",
+      "https_functional": 1,
+      "host": "speedtest.dme.fdcservers.net:8080",
+      "hostname": "speedtest.dme.fdcservers.net",
+      "ip_address": {
+        "A": "66.90.91.4",
+        "AAAA": "2001:49f0:d103::4"
       },
       "ipv6_capable": "yes"
     },
@@ -419,6 +499,6 @@
       "ipv6_capable": "yes"
     }
   ],
-  "total_servers": 21,
-  "updated_at": "2026-12-26T09:32:29.241907+05:30"
+  "total_servers": 25,
+  "updated_at": "2026-12-27T09:15:55.254937+05:30"
 }

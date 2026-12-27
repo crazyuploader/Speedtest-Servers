@@ -310,7 +310,6 @@
       "id": "71697",
       "preferred": 0,
       "isp_id": "23698",
-      "https_functional": 1,
       "host": "speedtest.rob.vodafoneidea.com:8080",
       "hostname": "speedtest.rob.vodafoneidea.com",
       "ip_address": {
@@ -321,5 +320,5 @@
     }
   ],
   "total_servers": 16,
-  "updated_at": "2026-12-26T09:33:53.218011+05:30"
+  "updated_at": "2026-12-27T09:17:12.823842+05:30"
 }
