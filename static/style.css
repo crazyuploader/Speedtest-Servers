@@ -186,11 +186,11 @@ button {
 }
 
 /* Keyboard focus only; an outline would run into the line above */
-.pick:not(.by-pointer):has(select:focus-visible) {
+.tabbing .pick:has(select:focus-visible) {
   background: var(--water-soft);
 }
 
-.pick:not(.by-pointer):has(select:focus-visible) > span {
+.tabbing .pick:has(select:focus-visible) > span {
   text-decoration-color: var(--live);
 }
 

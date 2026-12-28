@@ -543,11 +543,14 @@ async function start() {
   });
 }
 
-// Browsers show keyboard focus on a select closed with Escape, even after a click
-document.querySelectorAll(".pick").forEach((pick) => {
-  pick.addEventListener("pointerdown", () => pick.classList.add("by-pointer"));
-  pick.addEventListener("focusout", () => pick.classList.remove("by-pointer"));
+// Browsers can treat a select as keyboard-focused once its list closes, even
+// after a click, so only Tab turns the pickers' focus style on
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Tab") document.body.classList.add("tabbing");
 });
+document.addEventListener("pointerdown", () =>
+  document.body.classList.remove("tabbing"),
+);
 
 let searchTimer;
 searchInput.addEventListener("input", () => {
