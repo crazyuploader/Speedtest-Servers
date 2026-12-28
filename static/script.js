@@ -1,35 +1,46 @@
-const selectProvider = document.getElementById("provider");
-const selectCountryFilter = document.getElementById("countryFilter");
-const searchServersInput = document.getElementById("searchServers");
-const tbody = document.querySelector("tbody");
-const metadataDiv = document.getElementById("metadata");
-const spinner = document.getElementById("spinner");
-const ipTooltip = document.getElementById("ip-tooltip");
-const exportJsonButton = document.getElementById("exportJsonButton");
-const mapDiv = document.getElementById("map");
+const STALE_AFTER_DAYS = 7;
 
+const providerSelect = document.getElementById("provider");
+const countrySelect = document.getElementById("countryFilter");
+const searchInput = document.getElementById("searchServers");
+const exportButton = document.getElementById("exportJsonButton");
+const themeToggle = document.getElementById("themeToggle");
+const tooltip = document.getElementById("tooltip");
+const table = document.getElementById("servers");
+const tbody = table.querySelector("tbody");
+
+// ISP folder name -> contents of its servers.json
 const cachedData = {};
-let currentISPData = null;
-let currentFilteredServers = [];
-let currentSort = { column: null, direction: "asc" };
+const state = {
+  isp: "",
+  country: "",
+  query: "",
+  sort: { column: null, direction: "asc" },
+};
 
 let map = null;
 let tileLayer = null;
-let markers = null;
+let clusters = null;
+let markersById = new Map();
+let linkedElement = null;
 
-function showSpinner() {
-  spinner.classList.remove("hidden");
-}
+/* ── Text helpers ───────────────────────────────── */
 
-function hideSpinner() {
-  spinner.classList.add("hidden");
-}
+const escapeHtml = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
 
-function highlightText(text, search) {
-  if (!search) return text;
-  const regex = new RegExp(`(${search})`, "gi");
-  return text.toString().replace(regex, "<mark>$1</mark>");
-}
+const formatDateTime = (iso) =>
+  new Date(iso).toLocaleString(undefined, {
+    dateStyle: "medium",
+    timeStyle: "short",
+    hourCycle: "h23",
+  });
 
 const formatName = (str) =>
   str
@@ -37,506 +48,543 @@ const formatName = (str) =>
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
 
+// "quoted" searches match a whole field, others match any part of it
+function parseQuery(query) {
+  const exact = query.match(/^["“](.+)["”]$/);
+  return { term: (exact ? exact[1] : query).toLowerCase(), exact: !!exact };
+}
+
+function highlight(value) {
+  const text = String(value ?? "");
+  const { term, exact } = parseQuery(state.query);
+  const start = text.toLowerCase().indexOf(term);
+  if (!term || start === -1 || (exact && text.length !== term.length)) {
+    return escapeHtml(text);
+  }
+  const end = start + term.length;
+  return `${escapeHtml(text.slice(0, start))}<mark>${escapeHtml(text.slice(start, end))}</mark>${escapeHtml(text.slice(end))}`;
+}
+
+// The words that every sponsor name starts with, e.g. "GTPL Broadband"
 function getCommonSponsorPrefix(sponsors) {
-  if (!sponsors || sponsors.length === 0) return "";
-  if (sponsors.length === 1) return sponsors[0];
-  const validSponsors = sponsors.filter((s) => s && s.trim().length > 0);
-  if (validSponsors.length === 0) return "";
-  if (validSponsors.length === 1) return validSponsors[0];
-  const sorted = [...validSponsors].sort();
-  const first = sorted[0];
-  const last = sorted[sorted.length - 1];
-  let i = 0;
-  while (i < first.length && first[i] === last[i]) {
-    i++;
+  const names = sponsors
+    .filter((s) => s && s.trim())
+    .map((s) => s.trim().split(/\s+/));
+  if (names.length === 0) return "";
+  const prefix = [];
+  for (const [i, word] of names[0].entries()) {
+    if (!names.every((name) => name[i] === word)) break;
+    prefix.push(word);
   }
-  let prefix = first.substring(0, i).trim();
-  return prefix.length > 2 ? prefix : null;
+  return prefix.join(" ");
 }
 
-function populateGlobalCountryFilter() {
-  const countries = new Set();
-  for (const dir in cachedData) {
-    const data = cachedData[dir];
-    if (data && data.servers) {
-      data.servers.forEach((server) => {
-        if (server.country) {
-          countries.add(server.country);
-        }
-      });
-    }
+/* ── Data ───────────────────────────────────────── */
+
+async function loadIsp(dir) {
+  if (cachedData[dir]) return;
+  try {
+    const res = await fetch(`data/${encodeURIComponent(dir)}/servers.json`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    // Entries from recently_seen carry a last_seen date; live servers do not.
+    data.servers = [...(data.servers ?? []), ...(data.recently_seen ?? [])];
+    cachedData[dir] = data;
+  } catch (err) {
+    console.warn(`Failed to load data for ${dir}:`, err);
   }
-  const sortedCountries = Array.from(countries).sort();
-  const currentSelection = selectCountryFilter.value;
-  selectCountryFilter.innerHTML = '<option value="">All Countries</option>';
-  sortedCountries.forEach((country) => {
-    const option = document.createElement("option");
-    option.value = country;
-    option.textContent = country;
-    selectCountryFilter.appendChild(option);
+}
+
+// Servers for the chosen ISP and country, before the search is applied
+function getSelectedServers() {
+  const servers = cachedData[state.isp]?.servers ?? [];
+  return state.country
+    ? servers.filter((s) => s.country === state.country)
+    : servers;
+}
+
+function getVisibleServers() {
+  const { term, exact } = parseQuery(state.query);
+  const servers = getSelectedServers().filter((server) => {
+    if (!term) return true;
+    return ["name", "sponsor", "hostname", "host", "id", "country", "cc"].some(
+      (key) => {
+        const value = String(server[key] ?? "").toLowerCase();
+        return exact ? value === term : value.includes(term);
+      },
+    );
   });
-  if (sortedCountries.includes(currentSelection)) {
-    selectCountryFilter.value = currentSelection;
-  }
+  const { column, direction } = state.sort;
+  if (!column) return servers;
+  const sign = direction === "asc" ? 1 : -1;
+  return servers.sort(
+    (a, b) =>
+      sign *
+      String(a[column] ?? "").localeCompare(
+        String(b[column] ?? ""),
+        undefined,
+        {
+          numeric: true,
+          sensitivity: "base",
+        },
+      ),
+  );
 }
 
-function populateISPDropdown(country = "") {
-  const options = [];
-  for (const dir in cachedData) {
-    const data = cachedData[dir];
-    if (!data || !data.servers) continue;
-    let relevantServers = data.servers;
-    if (country) {
-      relevantServers = data.servers.filter((s) => s.country === country);
-      if (relevantServers.length === 0) continue;
-    }
-    const sponsors = Array.from(new Set(relevantServers.map((s) => s.sponsor)));
-    let label = null;
-    if (sponsors.length === 1) {
-      label = sponsors[0];
-    } else {
-      const commonPrefix = getCommonSponsorPrefix(sponsors);
-      if (commonPrefix) {
-        label = commonPrefix;
-      }
-    }
-    if (!label) {
-      label = formatName(dir);
-    }
-    options.push({ value: dir, label });
-  }
-  options.sort((a, b) => a.label.localeCompare(b.label));
-  selectProvider.innerHTML = options
-    .map((opt) => `<option value="${opt.value}">${opt.label}</option>`)
+/* ── Filters ────────────────────────────────────── */
+
+function getIspLabel(dir) {
+  const servers = cachedData[dir]?.servers ?? [];
+  const sponsors = [...new Set(servers.map((s) => s.sponsor))];
+  return getCommonSponsorPrefix(sponsors) || formatName(dir);
+}
+
+function fillSelect(select, options, value) {
+  select.innerHTML = options
+    .map(
+      (o) =>
+        `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`,
+    )
     .join("");
-  if (typeof lucide !== "undefined")
-    lucide.createIcons({ attrs: { "stroke-width": "1.5" } });
-  return options;
+  select.value = value;
 }
 
-function getTileLayer() {
-  const isDark = !document.body.classList.contains("light-mode");
-  return isDark
-    ? {
-        url: "/tiles/dark_all/{z}/{x}/{y}{r}.png",
-        attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
-      }
-    : {
-        url: "/tiles/light_all/{z}/{x}/{y}{r}.png",
-        attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
-      };
+function populateFilters(dirs) {
+  const isps = dirs
+    .filter(
+      (dir) =>
+        !state.country ||
+        cachedData[dir]?.servers.some((s) => s.country === state.country),
+    )
+    .map((dir) => ({ value: dir, label: getIspLabel(dir) }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+  if (isps.length && !isps.some((o) => o.value === state.isp)) {
+    state.isp = isps[0].value;
+  }
+  fillSelect(providerSelect, isps, state.isp);
+
+  const countries = new Set(
+    Object.values(cachedData).flatMap((d) => d.servers.map((s) => s.country)),
+  );
+  fillSelect(
+    countrySelect,
+    [
+      { value: "", label: "All countries" },
+      ...[...countries]
+        .filter(Boolean)
+        .sort()
+        .map((c) => ({ value: c, label: c })),
+    ],
+    state.country,
+  );
 }
 
-const formatDay = (iso) =>
-  new Date(iso).toLocaleDateString(undefined, {
-    day: "numeric",
-    month: "short",
+function readUrl() {
+  const params = new URLSearchParams(location.search);
+  state.isp = params.get("isp") ?? "";
+  state.country = params.get("country") ?? "";
+  state.query = params.get("q") ?? "";
+  searchInput.value = state.query;
+}
+
+function writeUrl() {
+  const params = new URLSearchParams();
+  if (state.isp) params.set("isp", state.isp);
+  if (state.country) params.set("country", state.country);
+  if (state.query) params.set("q", state.query);
+  history.replaceState(null, "", `?${params}`);
+}
+
+/* ── Summary sentence ───────────────────────────── */
+
+function describeSupport(live) {
+  const count = (test) => live.filter(test).length;
+  const total = live.length;
+  const features = [
+    { name: "HTTPS", n: count((s) => s.https_functional === 1) },
+    { name: "IPv6", n: count((s) => s.ipv6_capable === "yes") },
+  ];
+  if (total === 0) return "";
+  if (total === 1) {
+    const has = features.filter((f) => f.n).map((f) => f.name);
+    if (has.length === 0) return "It supports neither HTTPS nor IPv6.";
+    return `It supports ${has.join(" and ")}.`;
+  }
+  if (features.every((f) => f.n === total)) {
+    return "All support HTTPS and IPv6.";
+  }
+  const amount = (n) => (n === total ? "all" : n === 0 ? "none" : n);
+  const text = features
+    .map((f) => `${amount(f.n)} support ${f.name}`)
+    .join(" and ");
+  return `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
+}
+
+function renderSummary() {
+  const data = cachedData[state.isp];
+  const servers = getSelectedServers();
+  const live = servers.filter((s) => !s.last_seen);
+  const missing = servers.length - live.length;
+  const countries = [...new Set(servers.map((s) => s.country))];
+
+  document.getElementById("providerText").textContent = getIspLabel(state.isp);
+  document.getElementById("serverCount").textContent =
+    `has ${live.length || "no"}\u00a0${live.length === 1 ? "server" : "servers"} in`;
+  document.getElementById("countryText").textContent =
+    state.country ||
+    (countries.length === 1 ? countries[0] : `${countries.length} countries`);
+  document.getElementById("countryPick").hidden = false;
+
+  const missingText = missing
+    ? `<p class="missing-note"><span class="missing-mark" aria-hidden="true"></span>${missing} more ${missing === 1 ? "is" : "are"} missing from the latest update.</p>`
+    : "";
+  const updated = formatDateTime(data.updated_at);
+  const stale =
+    Date.now() - new Date(data.updated_at) > STALE_AFTER_DAYS * 86400000;
+  document.getElementById("details").innerHTML = `
+    <p>${describeSupport(live)}</p>
+    ${missingText}
+    <p class="updated">${stale ? `Not updated since ${updated}` : `Updated ${updated}`}</p>`;
+  document.title = `${getIspLabel(state.isp)} – Speedtest Servers`;
+}
+
+/* ── Server list ────────────────────────────────── */
+
+function renderRow(server) {
+  const yesNo = (yes, name) =>
+    yes
+      ? '<span class="yes">Yes</span>'
+      : `<span class="no">No<span class="feature"> ${name}</span></span>`;
+  const lastSeen = server.last_seen && formatDateTime(server.last_seen);
+  const missingPill = lastSeen
+    ? `<span class="missing-pill" tabindex="0" role="img" aria-label="Missing, last seen ${escapeHtml(lastSeen)}" data-last-seen="${escapeHtml(lastSeen)}"></span>`
+    : "";
+  return `
+    <tr role="row" data-id="${escapeHtml(server.id)}"${lastSeen ? ' class="row-missing"' : ""}>
+      <td role="cell" class="c-city">${missingPill}<button type="button" class="city" title="Show on the map">${highlight(server.name)}</button></td>
+      <td role="cell" class="c-country">${highlight(server.country)}</td>
+      <td role="cell" class="c-sponsor">${highlight(server.sponsor)}</td>
+      <td role="cell" class="c-id">${highlight(server.id)}</td>
+      <td role="cell" class="c-https">${yesNo(server.https_functional === 1, "HTTPS")}</td>
+      <td role="cell" class="c-ipv6">${yesNo(server.ipv6_capable === "yes", "IPv6")}</td>
+      <td role="cell" class="c-host" data-ipv4="${escapeHtml(server.ip_address?.A)}" data-ipv6="${escapeHtml(server.ip_address?.AAAA)}"><span translate="no">${highlight(server.hostname).replaceAll(".", ".<wbr>")}</span></td>
+    </tr>`;
+}
+
+function renderList() {
+  const selected = getSelectedServers();
+  const visible = getVisibleServers();
+
+  // A column that repeats one value adds nothing the sentence does not say
+  const isUniform = (key) => new Set(selected.map((s) => s[key])).size <= 1;
+  table.classList.toggle("one-country", isUniform("country"));
+  table.classList.toggle("one-sponsor", isUniform("sponsor"));
+
+  table.querySelectorAll("th").forEach((th) => {
+    if (th.querySelector("button").dataset.sort === state.sort.column) {
+      th.setAttribute("aria-sort", `${state.sort.direction}ending`);
+    } else {
+      th.removeAttribute("aria-sort");
+    }
   });
 
-function createServerMarker(server) {
+  tbody.innerHTML = visible.length
+    ? visible.map(renderRow).join("")
+    : `<tr role="row"><td role="cell" colspan="7" class="empty-state">
+        <p>No ${escapeHtml(getIspLabel(state.isp))} servers match “${escapeHtml(state.query)}”.</p>
+        <button type="button" class="btn" id="clearSearch">Clear search</button>
+      </td></tr>`;
+  document.getElementById("matchCount").textContent = state.query
+    ? `Showing ${visible.length} of ${selected.length}.${parseQuery(state.query).exact ? "" : " Use “quotes” for an exact match."}`
+    : "";
+  exportButton.disabled = visible.length === 0;
+}
+
+function exportToJson() {
+  const blob = new Blob([JSON.stringify(getVisibleServers(), null, 2)], {
+    type: "application/json",
+  });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `speedtest_servers_${state.isp}_${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+/* ── Map ────────────────────────────────────────── */
+
+const isDark = () => document.documentElement.dataset.theme === "dark";
+const isSplitLayout = () => matchMedia("(min-width: 1200px)").matches;
+
+function setTiles() {
+  if (tileLayer) map.removeLayer(tileLayer);
+  tileLayer = L.tileLayer(
+    `/tiles/${isDark() ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`,
+    {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
+    },
+  ).addTo(map);
+}
+
+// The ring around the count shows the share of servers that are missing
+function createClusterIcon(cluster) {
+  const servers = cluster.getAllChildMarkers().map((m) => m.options.server);
+  const missing = servers.filter((s) => s.last_seen).length;
+  const size = Math.round(30 + Math.min(servers.length, 60) * 0.35);
   return L.divIcon({
-    className: "server-marker",
-    html: `<div class="server-marker-dot${server.last_seen ? " missing" : ""}"></div>`,
-    iconSize: [12, 12],
-    iconAnchor: [6, 6],
-    popupAnchor: [0, -10],
+    className: "cluster",
+    html: `<span style="--missing-share: ${(missing / servers.length) * 100}%">${servers.length}</span>`,
+    iconSize: [size, size],
   });
 }
 
 function initializeMap() {
-  if (map === null) {
-    map = L.map("map").setView([20, 0], 2);
-    const cfg = getTileLayer();
-    tileLayer = L.tileLayer(cfg.url, { attribution: cfg.attr }).addTo(map);
-    markers = L.markerClusterGroup({ showCoverageOnHover: false });
-    markers.addTo(map);
-  }
+  map = L.map("map", {
+    zoomControl: false,
+    scrollWheelZoom: isSplitLayout(),
+  }).setView([20, 0], 2);
+  L.control.zoom({ position: "topright" }).addTo(map);
+  setTiles();
+  clusters = L.markerClusterGroup({
+    showCoverageOnHover: false,
+    maxClusterRadius: 44,
+    iconCreateFunction: createClusterIcon,
+  }).addTo(map);
+  clusters.on("mouseover", (e) => markRows([e.layer]));
+  clusters.on("clustermouseover", (e) =>
+    markRows(e.layer.getAllChildMarkers()),
+  );
+  clusters.on("mouseout clustermouseout", () => markRows([]));
 }
 
-function updateMapMarkers(servers) {
-  markers.clearLayers();
-  const validMarkers = [];
-  servers.forEach((server) => {
-    if (
-      server.lat &&
-      server.lon &&
-      !isNaN(parseFloat(server.lat)) &&
-      !isNaN(parseFloat(server.lon))
-    ) {
-      const lat = parseFloat(server.lat);
-      const lon = parseFloat(server.lon);
-      const marker = L.marker([lat, lon], {
-        icon: createServerMarker(server),
-      });
-      marker.bindPopup(`
-        <strong>${server.name}</strong><br>
-        Sponsor: ${server.sponsor}<br>
-        Host: ${server.hostname}<br>
-        Country: ${server.country}<br>
-        ID: ${server.id}${server.last_seen ? `<br>Last seen: ${formatDay(server.last_seen)}` : ""}
-      `);
-      markers.addLayer(marker);
-      validMarkers.push(marker);
-    }
+function createMarker(server) {
+  const marker = L.marker([parseFloat(server.lat), parseFloat(server.lon)], {
+    server,
+    title: server.name,
+    icon: L.divIcon({
+      className: "server-marker",
+      html: `<span class="server-dot${server.last_seen ? " missing" : ""}"></span>`,
+      iconSize: [24, 24],
+      popupAnchor: [0, -6],
+    }),
   });
-  if (validMarkers.length > 0) {
-    const bounds = new L.LatLngBounds(
-      validMarkers.map((marker) => marker.getLatLng()),
-    );
-    map.fitBounds(bounds, { padding: [50, 50] });
-  } else {
-    map.setView([20, 0], 2);
+  marker.bindPopup(`
+    <strong>${escapeHtml(server.name)}, ${escapeHtml(server.country)}</strong>
+    <span>${escapeHtml(server.sponsor)}</span>
+    <code>${escapeHtml(server.hostname)}</code>
+    <span>ID ${escapeHtml(server.id)}</span>
+    ${server.last_seen ? `<span>Missing, last seen ${escapeHtml(formatDateTime(server.last_seen))}</span>` : ""}`);
+  return marker;
+}
+
+function renderMap() {
+  clusters.clearLayers();
+  const located = getVisibleServers().filter(
+    (s) => !isNaN(parseFloat(s.lat)) && !isNaN(parseFloat(s.lon)),
+  );
+  markersById = new Map(located.map((s) => [String(s.id), createMarker(s)]));
+  const markers = [...markersById.values()];
+  clusters.addLayers(markers);
+  if (markers.length) {
+    map.fitBounds(L.latLngBounds(markers.map((m) => m.getLatLng())), {
+      padding: [48, 48],
+      maxZoom: 7,
+      animate: false,
+    });
   }
 }
 
-async function loadProviders() {
-  showSpinner();
+/* ── Linking list rows and map dots ─────────────── */
+
+function markRows(markers) {
+  const ids = new Set(markers.map((m) => String(m.options.server.id)));
+  tbody.querySelectorAll("tr[data-id]").forEach((row) => {
+    row.classList.toggle("is-linked", ids.has(row.dataset.id));
+  });
+}
+
+function linkMarker(id) {
+  const marker = markersById.get(id);
+  const element = marker && clusters.getVisibleParent(marker)?.getElement();
+  if (element === linkedElement) return;
+  linkedElement?.classList.remove("is-linked");
+  element?.classList.add("is-linked");
+  linkedElement = element ?? null;
+}
+
+function showOnMap(id) {
+  const marker = markersById.get(id);
+  if (!marker) return;
+  if (!isSplitLayout()) {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    map.getContainer().scrollIntoView({
+      block: "center",
+      behavior: reduced ? "auto" : "smooth",
+    });
+  }
+  clusters.zoomToShowLayer(marker, () => marker.openPopup());
+}
+
+/* ── Tooltip ────────────────────────────────────── */
+
+function showTooltip(target, content) {
+  tooltip.innerHTML = content;
+  const rect = target.getBoundingClientRect();
+  const left = Math.min(
+    rect.left,
+    document.documentElement.clientWidth - tooltip.offsetWidth - 12,
+  );
+  tooltip.style.left = `${Math.max(12, left) + window.scrollX}px`;
+  tooltip.style.top = `${rect.bottom + window.scrollY + 6}px`;
+  tooltip.classList.add("visible");
+}
+
+function hideTooltip() {
+  tooltip.classList.remove("visible");
+}
+
+function handleRowHover(e) {
+  const row = e.target.closest("tr[data-id]");
+  linkMarker(row?.dataset.id);
+
+  const pill = e.target.closest(".missing-pill");
+  const host = e.target.closest(".c-host[data-ipv4]");
+  if (pill) {
+    showTooltip(
+      pill,
+      `<p><strong>Missing from the latest update</strong></p><p>Last seen ${escapeHtml(pill.dataset.lastSeen)}</p>`,
+    );
+  } else if (host) {
+    const { ipv4, ipv6 } = host.dataset;
+    showTooltip(
+      host.firstElementChild,
+      `<p>IPv4 <code>${escapeHtml(ipv4 || "not found")}</code></p>
+       <p>IPv6 <code>${escapeHtml(ipv6 || "not found")}</code></p>`,
+    );
+  } else {
+    hideTooltip();
+  }
+}
+
+function endRowHover() {
+  linkMarker(undefined);
+  hideTooltip();
+}
+
+/* ── Start and events ───────────────────────────── */
+
+function render() {
+  writeUrl();
+  renderSummary();
+  renderList();
+  renderMap();
+}
+
+function setSearch(query) {
+  state.query = query.trim();
+  writeUrl();
+  renderList();
+  renderMap();
+}
+
+function showLoadError(message) {
+  document.getElementById("providerText").textContent = message;
+  document.getElementById("details").innerHTML =
+    "<p>Check your connection, then reload the page.</p>";
+}
+
+async function start() {
+  readUrl();
+  let dirs;
   try {
     const res = await fetch("data/isps.json");
-    if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-    const dirs = await res.json();
-    await Promise.all(
-      dirs.map(async (dir) => {
-        try {
-          const jsonRes = await fetch(`data/${dir}/servers.json`);
-          if (jsonRes.ok) {
-            const data = await jsonRes.json();
-            // Entries from recently_seen carry a last_seen date; live servers do not.
-            data.servers = [
-              ...(data.servers ?? []),
-              ...(data.recently_seen ?? []),
-            ];
-            cachedData[dir] = data;
-          }
-        } catch (err) {
-          console.warn(`Failed to process data for ${dir}:`, err);
-        }
-      }),
-    );
-    populateGlobalCountryFilter();
-    const ispOptions = populateISPDropdown();
-    if (ispOptions.length > 0) {
-      loadServers(ispOptions[0].value);
-    } else {
-      metadataDiv.innerHTML = `<p style="color: var(--color-red); font-size: 0.9rem;">No ISP data available.</p>`;
-      updateMapMarkers([]);
-    }
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    dirs = await res.json();
   } catch (err) {
-    console.error("Error loading providers:", err);
-    metadataDiv.innerHTML = `<p style="color: var(--color-red); font-size: 0.9rem;">Failed to load ISP list.</p>`;
-  } finally {
-    hideSpinner();
-  }
-}
-
-function loadServers(isp, countryFilter = "", searchTerm = "") {
-  const data = cachedData[isp];
-  currentISPData = data;
-  if (!data || !data.servers) {
-    tbody.innerHTML = `<tr><td colspan="8" class="empty-state">No server data found for this ISP.</td></tr>`;
-    metadataDiv.innerHTML = `<p style="color: var(--color-red); font-size: 0.9rem;">No data available for the selected ISP.</p>`;
-    document.getElementById("serverCountBadge").textContent = "0 servers";
-    currentFilteredServers = [];
-    updateMapMarkers([]);
+    console.error("Error loading ISPs:", err);
+    showLoadError("The server list didn’t load.");
     return;
   }
-  let filteredServers = data.servers;
-  if (countryFilter) {
-    filteredServers = filteredServers.filter(
-      (server) => server.country === countryFilter,
-    );
-  }
-  if (searchTerm) {
-    const isExact =
-      searchTerm.startsWith('"') &&
-      searchTerm.endsWith('"') &&
-      searchTerm.length > 2;
-    const term = isExact
-      ? searchTerm.slice(1, -1).toLowerCase()
-      : searchTerm.toLowerCase();
-    filteredServers = filteredServers.filter((server) => {
-      const fields = [
-        (server.name ?? "").toLowerCase(),
-        (server.sponsor ?? "").toLowerCase(),
-        (server.host ?? "").toLowerCase(),
-        String(server.id ?? ""),
-        (server.country ?? "").toLowerCase(),
-        (server.cc ?? "").toLowerCase(),
-      ];
-      return isExact
-        ? fields.some((f) => f === term)
-        : fields.some((f) => f.includes(term));
-    });
-  }
-  if (currentSort.column) {
-    filteredServers.sort((a, b) => {
-      let valA = a[currentSort.column] || "";
-      let valB = b[currentSort.column] || "";
-      if (
-        currentSort.column === "id" ||
-        currentSort.column === "https_functional"
-      ) {
-        valA = parseFloat(valA);
-        valB = parseFloat(valB);
-      } else {
-        valA = valA.toString().toLowerCase();
-        valB = valB.toString().toLowerCase();
-      }
-      if (valA < valB) return currentSort.direction === "asc" ? -1 : 1;
-      if (valA > valB) return currentSort.direction === "asc" ? 1 : -1;
-      return 0;
-    });
-  }
-  currentFilteredServers = filteredServers;
-  updateMapMarkers(currentFilteredServers);
-  const activeServers = filteredServers.filter((s) => !s.last_seen);
-  const missingCount = filteredServers.length - activeServers.length;
-  document.getElementById("serverCountBadge").textContent =
-    `${activeServers.length} servers` +
-    (missingCount ? ` + ${missingCount} missing` : "");
-  const updatedAt = new Date(data.updated_at);
-  const formattedDate = updatedAt.toLocaleString(undefined, {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  });
-  const ipv6Count = activeServers.filter(
-    (s) => s.ipv6_capable === "yes",
-  ).length;
-  const httpsCount = activeServers.filter(
-    (s) => s.https_functional === 1,
-  ).length;
-  const ipv6Percent = ((ipv6Count / activeServers.length) * 100 || 0).toFixed(
-    1,
-  );
-  const httpsPercent = ((httpsCount / activeServers.length) * 100 || 0).toFixed(
-    1,
-  );
-  metadataDiv.innerHTML = `
-    <div class="stat-card">
-      <div class="stat-icon cyan">
-        <i data-lucide="hard-drive" class="w-5 h-5"></i>
-      </div>
-      <div class="stat-body">
-        <p class="stat-label">Total Servers</p>
-        <p class="stat-value">${activeServers.length} <span class="stat-sub">/ ${data.total_servers}</span></p>
-      </div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon emerald">
-        <i data-lucide="globe" class="w-5 h-5"></i>
-      </div>
-      <div class="stat-body">
-        <p class="stat-label">IPv6 Ready</p>
-        <p class="stat-value">${ipv6Count} <span class="stat-sub">(${ipv6Percent}%)</span></p>
-      </div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon amber">
-        <i data-lucide="shield" class="w-5 h-5"></i>
-      </div>
-      <div class="stat-body">
-        <p class="stat-label">HTTPS Support</p>
-        <p class="stat-value">${httpsCount} <span class="stat-sub">(${httpsPercent}%)</span></p>
-      </div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon purple">
-        <i data-lucide="clock" class="w-5 h-5"></i>
-      </div>
-      <div class="stat-body">
-        <p class="stat-label">Last Updated</p>
-        <p class="stat-value stat-date">${formattedDate}</p>
-      </div>
-    </div>
-  `;
-  if (typeof lucide !== "undefined")
-    lucide.createIcons({ attrs: { "stroke-width": "1.5" } });
-  tbody.innerHTML = "";
-  if (filteredServers.length > 0) {
-    filteredServers.forEach((server, idx) => {
-      const httpsBadge =
-        server.https_functional === 1
-          ? '<span class="badge badge-yes">yes</span>'
-          : '<span class="badge badge-no">no</span>';
-      const ipv6Badge =
-        server.ipv6_capable === "yes"
-          ? '<span class="badge badge-yes">yes</span>'
-          : '<span class="badge badge-no">no</span>';
-      const lastSeenNote = server.last_seen
-        ? ` <span class="last-seen">last seen ${formatDay(server.last_seen)}</span>`
-        : "";
-      tbody.innerHTML += `
-        <tr${server.last_seen ? ' class="row-missing"' : ""}>
-          <td class="cell-mono" style="color:var(--text-muted)">${idx + 1}</td>
-          <td>${highlightText(server.name, searchTerm)}${lastSeenNote}</td>
-          <td>${highlightText(server.country, searchTerm)}</td>
-          <td>${highlightText(server.sponsor, searchTerm)}</td>
-          <td class="cell-mono">${server.id}</td>
-          <td>${httpsBadge}</td>
-          <td>${ipv6Badge}</td>
-          <td class="cell-host cell-mono"
-              data-ipv4="${server.ip_address?.A || ""}"
-              data-ipv6="${server.ip_address?.AAAA || ""}">
-              ${highlightText(server.hostname, searchTerm)}
-          </td>
-        </tr>`;
-    });
-  } else {
-    tbody.innerHTML = `<tr><td colspan="8" class="empty-state">No servers found matching your criteria.</td></tr>`;
-  }
-  document.querySelectorAll("th[data-sort]").forEach((th) => {
-    const icon = th.querySelector(".sort-icon");
-    if (th.dataset.sort === currentSort.column) {
-      icon.textContent = currentSort.direction === "asc" ? "▲" : "▼";
-      icon.classList.add("active");
-    } else {
-      icon.textContent = "⇅";
-      icon.classList.remove("active");
-    }
-  });
-}
 
-function applyFilters() {
-  const selectedIsp = selectProvider.value;
-  const selectedCountry = selectCountryFilter.value;
-  const searchTerm = searchServersInput.value;
-  loadServers(selectedIsp, selectedCountry, searchTerm);
-}
+  // Show the chosen ISP first, then load the others to fill the filters
+  if (!dirs.includes(state.isp)) state.isp = dirs[0];
+  await loadIsp(state.isp);
+  if (state.country && !getSelectedServers().length) state.country = "";
+  if (cachedData[state.isp]) render();
+  await Promise.all(dirs.map(loadIsp));
 
-function exportToJson() {
-  if (currentFilteredServers.length === 0) {
-    alert("No servers to export. Please apply filters or select an ISP.");
+  const available = dirs.filter((dir) => cachedData[dir]);
+  if (!available.length) {
+    showLoadError("The server list didn’t load.");
     return;
   }
-  const jsonString = JSON.stringify(currentFilteredServers, null, 2);
-  const blob = new Blob([jsonString], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `speedtest_servers_${selectProvider.value}_${new Date().toISOString().slice(0, 10)}.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
+  const shown = state.isp;
+  populateFilters(available);
+  if (state.isp !== shown) render();
 
-selectProvider.addEventListener("change", () => {
-  searchServersInput.value = "";
-  applyFilters();
-});
-
-selectCountryFilter.addEventListener("change", () => {
-  const selectedCountry = selectCountryFilter.value;
-  const options = populateISPDropdown(selectedCountry);
-  const currentIsp = selectProvider.value;
-  const isCurrentIspValid = options.some((opt) => opt.value === currentIsp);
-  if (!isCurrentIspValid && options.length > 0) {
-    selectProvider.value = options[0].value;
-  }
-  applyFilters();
-});
-
-function debounce(func, delay) {
-  let timeout;
-  return function (...args) {
-    const context = this;
-    clearTimeout(timeout);
-    timeout = setTimeout(() => func.apply(context, args), delay);
-  };
-}
-
-searchServersInput.addEventListener("input", debounce(applyFilters, 300));
-
-document.querySelectorAll("th[data-sort]").forEach((th) => {
-  th.addEventListener("click", () => {
-    const column = th.dataset.sort;
-    if (currentSort.column === column) {
-      currentSort.direction = currentSort.direction === "asc" ? "desc" : "asc";
-    } else {
-      currentSort.column = column;
-      currentSort.direction = "asc";
-    }
-    applyFilters();
+  providerSelect.addEventListener("change", () => {
+    state.isp = providerSelect.value;
+    state.query = searchInput.value = "";
+    render();
   });
-});
-
-exportJsonButton.addEventListener("click", exportToJson);
-
-tbody.addEventListener("mouseover", (e) => {
-  const hoveredCell = e.target.closest("td");
-  if (
-    hoveredCell &&
-    hoveredCell.cellIndex === 7 &&
-    hoveredCell.hasAttribute("data-ipv4")
-  ) {
-    const ipv4 = hoveredCell.dataset.ipv4;
-    const ipv6 = hoveredCell.dataset.ipv6;
-    let tooltipContent = `<p><strong>IPv4:</strong> ${ipv4 || "N/A"}</p>`;
-    if (ipv6) {
-      tooltipContent += `<p><strong>IPv6:</strong> ${ipv6}</p>`;
-    }
-    ipTooltip.innerHTML = tooltipContent;
-    const rect = hoveredCell.getBoundingClientRect();
-    const tooltipWidth = ipTooltip.offsetWidth;
-    let top = rect.bottom + window.scrollY + 10;
-    let left = rect.left + window.scrollX;
-    if (left + tooltipWidth > window.innerWidth - 20) {
-      left = window.innerWidth - tooltipWidth - 20;
-    }
-    if (left < 10) {
-      left = 10;
-    }
-    ipTooltip.style.top = `${top}px`;
-    ipTooltip.style.left = `${left}px`;
-    ipTooltip.classList.add("visible");
-  }
-});
-
-tbody.addEventListener("mouseout", () => {
-  ipTooltip.classList.remove("visible");
-});
-
-const darkModeToggle = document.getElementById("darkModeToggle");
-const prefersDark =
-  window.matchMedia &&
-  window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-function setDarkMode(enabled) {
-  if (enabled) {
-    document.body.classList.remove("light-mode");
-  } else {
-    document.body.classList.add("light-mode");
-  }
-  if (map && tileLayer) {
-    map.removeLayer(tileLayer);
-    const cfg = getTileLayer();
-    tileLayer = L.tileLayer(cfg.url, { attribution: cfg.attr }).addTo(map);
-  }
+  countrySelect.addEventListener("change", () => {
+    state.country = countrySelect.value;
+    populateFilters(available);
+    render();
+  });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  let dark = localStorage.getItem("darkMode");
-  if (dark === null) {
-    dark = prefersDark ? "true" : "false";
-  }
-  setDarkMode(dark === "true");
-  if (typeof lucide !== "undefined")
-    lucide.createIcons({ attrs: { "stroke-width": "1.5" } });
-  initializeMap();
-  loadProviders();
-  const yearSpan = document.getElementById("year");
-  if (yearSpan) {
-    yearSpan.textContent = new Date().getFullYear();
-  }
+let searchTimer;
+searchInput.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => setSearch(searchInput.value), 200);
 });
 
-darkModeToggle.addEventListener("click", () => {
-  const currentlyDark = !document.body.classList.contains("light-mode");
-  setDarkMode(!currentlyDark);
-  localStorage.setItem("darkMode", (!currentlyDark).toString());
+exportButton.addEventListener("click", exportToJson);
+
+// Each heading cycles through ascending, descending and the original order
+table.querySelector("thead").addEventListener("click", (e) => {
+  const column = e.target.closest("button")?.dataset.sort;
+  if (!column) return;
+  const { sort } = state;
+  if (sort.column !== column) state.sort = { column, direction: "asc" };
+  else if (sort.direction === "asc") state.sort = { column, direction: "desc" };
+  else state.sort = { column: null, direction: "asc" };
+  renderList();
 });
+
+tbody.addEventListener("click", (e) => {
+  if (e.target.closest("#clearSearch")) {
+    searchInput.value = "";
+    setSearch("");
+    searchInput.focus();
+  } else if (e.target.closest(".city")) {
+    showOnMap(e.target.closest("tr").dataset.id);
+  }
+});
+tbody.addEventListener("mouseover", handleRowHover);
+tbody.addEventListener("focusin", handleRowHover);
+tbody.addEventListener("mouseleave", endRowHover);
+tbody.addEventListener("focusout", endRowHover);
+
+function applyTheme(dark) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  themeToggle.setAttribute("aria-pressed", dark);
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(
+    document.documentElement,
+  )
+    .getPropertyValue("--land")
+    .trim();
+}
+
+themeToggle.addEventListener("click", () => {
+  const dark = !isDark();
+  applyTheme(dark);
+  localStorage.setItem("darkMode", String(dark));
+  setTiles();
+});
+
+applyTheme(isDark());
+initializeMap();
+start();

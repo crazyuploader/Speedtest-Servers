@@ -12,12 +12,28 @@
       name="keywords"
       content="Speedtest, Speedtest.net, Internet Speed, Servers, ISP, Network Map, Server Explorer, Latency, IPv6, Server Visualization, Speedtest Dashboard"
     />
-    <title>Speedtest Servers Dashboard</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <meta name="theme-color" content="#fbfbf9" />
+    <title>Speedtest Servers</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%230b7a55'/%3E%3C/svg%3E"
+    />
+    <script>
+      // Set the theme before the first paint so the page does not flash
+      (() => {
+        const saved = localStorage.getItem("darkMode");
+        const dark =
+          saved === null
+            ? matchMedia("(prefers-color-scheme: dark)").matches
+            : saved === "true";
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://unpkg.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..600&family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap"
       rel="stylesheet"
     />
     <link
@@ -30,186 +46,147 @@
       rel="stylesheet"
       href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
     />
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
-    />
     <link rel="stylesheet" href="static/style.css" />
   </head>
   <body>
-    <div id="spinner" class="spinner-overlay hidden">
-      <div class="spinner-ring"></div>
-    </div>
-
-    <div id="ip-tooltip"></div>
+    <a class="skip-link" href="#serverList">Skip to the server list</a>
 
     <header class="site-header">
-      <div class="header-inner">
-        <div class="flex items-center gap-3">
-          <div>
-            <h1 class="site-title">
-              Speedtest <span class="text-accent">Servers</span
-              ><span class="title-cursor">_</span>
-            </h1>
-            <p class="site-subtitle">Server Explorer &amp; Analytics</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-3">
-          <a
-            href="https://github.com/crazyuploader/Speedtest-Servers"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="header-action-btn"
-            aria-label="View on GitHub"
+      <h1 class="site-title" translate="no">Speedtest Servers</h1>
+      <div class="site-actions">
+        <a
+          class="icon-btn"
+          href="https://github.com/crazyuploader/Speedtest-Servers"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View the source on GitHub"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+            />
+          </svg>
+        </a>
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggle"
+          aria-label="Dark theme"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            aria-hidden="true"
           >
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-              />
-            </svg>
-          </a>
-          <button
-            id="darkModeToggle"
-            aria-label="Toggle theme"
-            class="header-action-btn theme-toggle"
-          >
-            <span id="darkModeIcon">
-              <i data-lucide="moon" class="w-5 h-5 moon-icon"></i>
-              <i data-lucide="sun" class="w-5 h-5 sun-icon"></i>
-            </span>
-          </button>
-        </div>
+            <circle cx="12" cy="12" r="8.25" />
+            <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor" />
+          </svg>
+        </button>
       </div>
     </header>
 
-    <main class="main-content">
-      <div class="container">
-        <div id="metadata" class="stats-grid"></div>
+    <section class="summary" aria-label="Choose an ISP and country">
+      <p class="sentence">
+        <span class="pick">
+          <span id="providerText" aria-hidden="true">Loading…</span>
+          <select id="provider" name="isp" aria-label="ISP"></select>
+        </span>
+        <span id="serverCount"></span>
+        <span class="pick" id="countryPick" hidden>
+          <span id="countryText" aria-hidden="true"></span>
+          <select id="countryFilter" name="country" aria-label="Country">
+            <option value="">All countries</option>
+          </select>
+        </span>
+      </p>
+      <div id="details" class="details"></div>
+    </section>
 
-        <div class="filters-bar">
-          <div class="filter-group">
-            <label for="provider" class="filter-label">ISP / Network</label>
-            <div class="select-wrapper">
-              <select id="provider" class="filter-select"></select>
-              <i data-lucide="chevron-down" class="select-arrow"></i>
-            </div>
-          </div>
+    <section class="map-section" aria-label="Map of servers">
+      <div id="map"></div>
+    </section>
 
-          <div class="filter-group">
-            <label for="countryFilter" class="filter-label">Country</label>
-            <div class="select-wrapper">
-              <select id="countryFilter" class="filter-select">
-                <option value="">All Countries</option>
-              </select>
-              <i data-lucide="chevron-down" class="select-arrow"></i>
-            </div>
-          </div>
-
-          <div class="filter-group search-group">
-            <label for="searchServers" class="filter-label">Search</label>
-            <div class="search-wrapper">
-              <i data-lucide="search" class="search-icon"></i>
-              <input
-                type="text"
-                id="searchServers"
-                placeholder='Name, host, ID… ("quoted" for exact)'
-                class="filter-search"
-              />
-            </div>
-          </div>
-
-          <div class="filter-group export-group">
-            <label class="filter-label">&nbsp;</label>
-            <button id="exportJsonButton" class="btn-export">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              Export JSON
-            </button>
-          </div>
+    <main id="serverList" class="list" tabindex="-1">
+      <div class="toolbar">
+        <div class="search">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4.5 4.5" />
+          </svg>
+          <input
+            type="search"
+            id="searchServers"
+            name="q"
+            aria-label="Search servers"
+            placeholder="City, host or ID…"
+            autocomplete="off"
+            spellcheck="false"
+          />
         </div>
+        <button type="button" id="exportJsonButton" class="btn">
+          Export JSON
+        </button>
+      </div>
+      <p id="matchCount" class="match-count" role="status"></p>
 
-        <div class="map-section">
-          <div id="map"></div>
-        </div>
-
-        <div class="table-section">
-          <div class="table-header-bar" id="tableHeaderBar">
-            <span class="table-title">Server List</span>
-            <span class="server-count-badge" id="serverCountBadge"
-              >0 servers</span
-            >
-          </div>
-          <div class="table-container" id="tableContainer">
-            <table id="servers">
-              <thead>
-                <tr>
-                  <th scope="col" class="col-index">#</th>
-                  <th scope="col" class="col-sortable" data-sort="name">
-                    City <span class="sort-icon">⇅</span>
-                  </th>
-                  <th scope="col" class="col-sortable" data-sort="country">
-                    Country <span class="sort-icon">⇅</span>
-                  </th>
-                  <th scope="col" class="col-sortable" data-sort="sponsor">
-                    Sponsor <span class="sort-icon">⇅</span>
-                  </th>
-                  <th scope="col" class="col-sortable" data-sort="id">
-                    Server ID <span class="sort-icon">⇅</span>
-                  </th>
-                  <th
-                    scope="col"
-                    class="col-sortable"
-                    data-sort="https_functional"
-                  >
-                    HTTPS <span class="sort-icon">⇅</span>
-                  </th>
-                  <th scope="col" class="col-sortable" data-sort="ipv6_capable">
-                    IPv6 <span class="sort-icon">⇅</span>
-                  </th>
-                  <th scope="col" class="col-sortable" data-sort="hostname">
-                    Host <span class="sort-icon">⇅</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <div id="scroll-hint" class="scroll-hint">
-            <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            Scroll horizontally to view all columns
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </div>
-        </div>
+      <div class="table-container">
+        <table id="servers" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader" class="c-city">
+                <button type="button" data-sort="name">City</button>
+              </th>
+              <th scope="col" role="columnheader" class="c-country">
+                <button type="button" data-sort="country">Country</button>
+              </th>
+              <th scope="col" role="columnheader" class="c-sponsor">
+                <button type="button" data-sort="sponsor">Sponsor</button>
+              </th>
+              <th scope="col" role="columnheader" class="c-id">
+                <button type="button" data-sort="id">ID</button>
+              </th>
+              <th scope="col" role="columnheader" class="c-https">
+                <button type="button" data-sort="https_functional">
+                  HTTPS
+                </button>
+              </th>
+              <th scope="col" role="columnheader" class="c-ipv6">
+                <button type="button" data-sort="ipv6_capable">IPv6</button>
+              </th>
+              <th scope="col" role="columnheader" class="c-host">
+                <button type="button" data-sort="hostname">Host</button>
+              </th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup"></tbody>
+        </table>
       </div>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-inner">
-        <p>
-          &copy; <span id="year"></span> Speedtest Servers Dashboard. Built by
-          <a
-            href="https://github.com/crazyuploader"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="footer-link"
-            >crazyuploader</a
-          >.
-        </p>
+      <p>
+        Server data from Speedtest.net. Built by
         <a
-          href="https://github.com/crazyuploader/Speedtest-Servers"
+          href="https://github.com/crazyuploader"
           target="_blank"
           rel="noopener noreferrer"
-          class="footer-github"
-        >
-          <i data-lucide="github" class="w-4 h-4"></i>
-          Source
-        </a>
-      </div>
+          translate="no"
+          >crazyuploader</a
+        >.
+      </p>
     </footer>
 
-    <script
-      src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"
-      defer
-    ></script>
+    <div id="tooltip" role="tooltip"></div>
+
     <script
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
