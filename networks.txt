@@ -3,7 +3,7 @@ act fibernet
 alliance broadband services pvt ltd
 asianet broadband
 bharat sanchar nigam ltd
-bharti airtel
+bharti airtel=airtel,46101
 biznet
 celcom
 cellcard

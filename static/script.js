@@ -127,10 +127,16 @@ function getTileLayer() {
       };
 }
 
-function createServerMarker() {
+const formatDay = (iso) =>
+  new Date(iso).toLocaleDateString(undefined, {
+    day: "numeric",
+    month: "short",
+  });
+
+function createServerMarker(server) {
   return L.divIcon({
     className: "server-marker",
-    html: '<div class="server-marker-dot"></div>',
+    html: `<div class="server-marker-dot${server.last_seen ? " missing" : ""}"></div>`,
     iconSize: [12, 12],
     iconAnchor: [6, 6],
     popupAnchor: [0, -10],
@@ -159,13 +165,15 @@ function updateMapMarkers(servers) {
     ) {
       const lat = parseFloat(server.lat);
       const lon = parseFloat(server.lon);
-      const marker = L.marker([lat, lon], { icon: createServerMarker() });
+      const marker = L.marker([lat, lon], {
+        icon: createServerMarker(server),
+      });
       marker.bindPopup(`
         <strong>${server.name}</strong><br>
         Sponsor: ${server.sponsor}<br>
         Host: ${server.hostname}<br>
         Country: ${server.country}<br>
-        ID: ${server.id}
+        ID: ${server.id}${server.last_seen ? `<br>Last seen: ${formatDay(server.last_seen)}` : ""}
       `);
       markers.addLayer(marker);
       validMarkers.push(marker);
@@ -192,7 +200,13 @@ async function loadProviders() {
         try {
           const jsonRes = await fetch(`data/${dir}/servers.json`);
           if (jsonRes.ok) {
-            cachedData[dir] = await jsonRes.json();
+            const data = await jsonRes.json();
+            // Entries from recently_seen carry a last_seen date; live servers do not.
+            data.servers = [
+              ...(data.servers ?? []),
+              ...(data.recently_seen ?? []),
+            ];
+            cachedData[dir] = data;
           }
         } catch (err) {
           console.warn(`Failed to process data for ${dir}:`, err);
@@ -275,8 +289,11 @@ function loadServers(isp, countryFilter = "", searchTerm = "") {
   }
   currentFilteredServers = filteredServers;
   updateMapMarkers(currentFilteredServers);
+  const activeServers = filteredServers.filter((s) => !s.last_seen);
+  const missingCount = filteredServers.length - activeServers.length;
   document.getElementById("serverCountBadge").textContent =
-    `${filteredServers.length} servers`;
+    `${activeServers.length} servers` +
+    (missingCount ? ` + ${missingCount} missing` : "");
   const updatedAt = new Date(data.updated_at);
   const formattedDate = updatedAt.toLocaleString(undefined, {
     year: "numeric",
@@ -287,18 +304,18 @@ function loadServers(isp, countryFilter = "", searchTerm = "") {
     second: "2-digit",
     hour12: false,
   });
-  const ipv6Count = filteredServers.filter(
+  const ipv6Count = activeServers.filter(
     (s) => s.ipv6_capable === "yes",
   ).length;
-  const httpsCount = filteredServers.filter(
+  const httpsCount = activeServers.filter(
     (s) => s.https_functional === 1,
   ).length;
-  const ipv6Percent = ((ipv6Count / filteredServers.length) * 100 || 0).toFixed(
+  const ipv6Percent = ((ipv6Count / activeServers.length) * 100 || 0).toFixed(
     1,
   );
-  const httpsPercent = (
-    (httpsCount / filteredServers.length) * 100 || 0
-  ).toFixed(1);
+  const httpsPercent = ((httpsCount / activeServers.length) * 100 || 0).toFixed(
+    1,
+  );
   metadataDiv.innerHTML = `
     <div class="stat-card">
       <div class="stat-icon cyan">
@@ -306,7 +323,7 @@ function loadServers(isp, countryFilter = "", searchTerm = "") {
       </div>
       <div class="stat-body">
         <p class="stat-label">Total Servers</p>
-        <p class="stat-value">${filteredServers.length} <span class="stat-sub">/ ${data.total_servers}</span></p>
+        <p class="stat-value">${activeServers.length} <span class="stat-sub">/ ${data.total_servers}</span></p>
       </div>
     </div>
     <div class="stat-card">
@@ -350,10 +367,13 @@ function loadServers(isp, countryFilter = "", searchTerm = "") {
         server.ipv6_capable === "yes"
           ? '<span class="badge badge-yes">yes</span>'
           : '<span class="badge badge-no">no</span>';
+      const lastSeenBadge = server.last_seen
+        ? ` <span class="badge badge-missing">last seen ${formatDay(server.last_seen)}</span>`
+        : "";
       tbody.innerHTML += `
         <tr>
           <td class="cell-mono" style="color:var(--text-muted)">${idx + 1}</td>
-          <td>${highlightText(server.name, searchTerm)}</td>
+          <td>${highlightText(server.name, searchTerm)}${lastSeenBadge}</td>
           <td>${highlightText(server.country, searchTerm)}</td>
           <td>${highlightText(server.sponsor, searchTerm)}</td>
           <td class="cell-mono">${server.id}</td>

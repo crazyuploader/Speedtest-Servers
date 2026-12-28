@@ -8,7 +8,7 @@ directory for each query under a 'data' folder.
 __author__ = "Jugal Kishore <me@devjugal.com>"
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import os
 import random
@@ -26,6 +26,8 @@ SPEEDTEST_SERVERS_URL = (
     "https://www.speedtest.net/api/js/config-sdk?engine=js&limit=100&search="
 )
 REQUEST_DELAY_RANGE_SECONDS = (0.5, 1.5)
+# How long to keep a server after the API stops returning it
+RECENTLY_SEEN_RETENTION = timedelta(days=30)
 
 
 def parse_args():
@@ -38,7 +40,10 @@ def parse_args():
         "--search",
         type=str,
         required=True,
-        help="Comma-separated search strings to filter servers (e.g., 'Bharti Airtel,Jio')",
+        help=(
+            "Pipe-separated entries in the form '[folder=]search[,filter]'. The filter is "
+            "a country, or an isp_id if numeric (e.g., 'jio|bharti airtel=airtel,46101')"
+        ),
     )
     return parser.parse_args()
 
@@ -74,6 +79,66 @@ def resolve_hostname(hostname):
     if not ipv4 and ipv6:
         return None
     return answer
+
+
+def parse_entry(entry):
+    """Splits '[folder=]search[,filter]' into (folder, search term, filter)."""
+    search, _, server_filter = entry.partition(",")
+    folder, separator, term = search.partition("=")
+    if not separator:
+        term = folder
+    return folder.strip(), term.strip(), server_filter.strip() or None
+
+
+def matches_filter(server, server_filter):
+    """Checks a server against an isp_id (numeric filter) or a country name/code."""
+    if not server_filter:
+        return True
+    if server_filter.isdigit():
+        return str(server.get("isp_id", "")) == server_filter
+    return server_filter.lower() in (
+        server.get("country", "").lower(),
+        server.get("cc", "").lower(),
+    )
+
+
+def load_previous_data(file_path):
+    """Loads the servers.json written by the last run, or {} if there is none."""
+    try:
+        with open(file_path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {}
+    except (OSError, json.JSONDecodeError) as e:
+        print(f"WARNING: Could not read previous data from '{file_path}': {e}")
+        return {}
+
+
+def find_recently_seen(previous, current_servers, server_filter, now):
+    """Returns servers from the last run that the API no longer lists.
+
+    The API leaves out servers that are temporarily unavailable, so they are kept
+    with a 'last_seen' date until RECENTLY_SEEN_RETENTION has passed.
+    """
+    current_ids = {s.get("id") for s in current_servers}
+    current_hostnames = {s["hostname"] for s in current_servers if s.get("hostname")}
+    recently_seen = []
+    for server in previous.get("servers", []) + previous.get("recently_seen", []):
+        if (
+            server.get("id") in current_ids
+            or server.get("hostname") in current_hostnames
+            or not matches_filter(server, server_filter)
+        ):
+            continue
+        last_seen = server.get("last_seen") or previous.get("updated_at")
+        if (
+            not last_seen
+            or now - datetime.fromisoformat(last_seen) > RECENTLY_SEEN_RETENTION
+        ):
+            continue
+        recently_seen.append({**server, "last_seen": last_seen})
+    recently_seen.sort(key=lambda s: s.get("name", "").lower())
+    return recently_seen
 
 
 def sanitize_name(name):
@@ -198,15 +263,13 @@ def main():
     """Main function to fetch server data and save it to individual directories."""
     args = parse_args()
 
-    # Each entry is pipe-separated; within an entry, comma separates search term from optional country filter
+    # Entries are pipe-separated; see parse_entry() for the format of each one
     raw_entries = [e.strip() for e in args.search.split("|") if e.strip()]
     search_entries = []
     for entry in raw_entries:
-        parts = [p.strip() for p in entry.split(",", 1)]
-        term = parts[0]
-        country_filter = parts[1] if len(parts) > 1 else None
-        if term:
-            search_entries.append((term, country_filter))
+        folder, term, server_filter = parse_entry(entry)
+        if folder and term:
+            search_entries.append((folder, term, server_filter))
 
     if not search_entries:
         print("Error: Please provide at least one valid search term.")
@@ -221,11 +284,11 @@ def main():
         sys.exit(1)
 
     try:
-        for index, (term, country_filter) in enumerate(search_entries):
-            label = f"{term.title()}" + (f" (country: {country_filter})" if country_filter else "")
+        for index, (folder, term, server_filter) in enumerate(search_entries):
+            label = f"{folder.title()}" + (f" (filter: {server_filter})" if server_filter else "")
             print(f"\n--- Processing: {label} ---")
 
-            sanitized_term = sanitize_name(term)
+            sanitized_term = sanitize_name(folder)
             term_data_dir = os.path.join(BASE_DATA_DIR, sanitized_term)
 
             # Create a dedicated directory for this term
@@ -254,17 +317,14 @@ def main():
                     print(f"WARNING: No servers found for '{term}'.")
                     continue
 
-                if country_filter:
-                    cf = country_filter.lower()
+                if server_filter:
                     before = len(servers_data)
                     servers_data = [
-                        s for s in servers_data
-                        if s.get("country", "").lower() == cf
-                        or s.get("cc", "").lower() == cf
+                        s for s in servers_data if matches_filter(s, server_filter)
                     ]
-                    print(f"INFO: Country filter '{country_filter}': {before} → {len(servers_data)} servers")
+                    print(f"INFO: Filter '{server_filter}': {before} → {len(servers_data)} servers")
                     if not servers_data:
-                        print(f"WARNING: No servers remain after country filter for '{term}'.")
+                        print(f"WARNING: No servers remain after filter for '{term}'.")
                         continue
 
                 for server in servers_data:
@@ -279,14 +339,17 @@ def main():
                 # Sort servers alphabetically by the 'name' key (City Name)
                 servers_data.sort(key=lambda s: s.get("name", "").lower())
 
-                current_time = datetime.now(timezone.utc).astimezone().isoformat()
+                file_path = os.path.join(term_data_dir, "servers.json")
+                now = datetime.now(timezone.utc).astimezone()
+                recently_seen = find_recently_seen(
+                    load_previous_data(file_path), servers_data, server_filter, now
+                )
                 data = {
                     "servers": servers_data,
+                    "recently_seen": recently_seen,
                     "total_servers": len(servers_data),
-                    "updated_at": current_time,
+                    "updated_at": now.isoformat(),
                 }
-
-                file_path = os.path.join(term_data_dir, "servers.json")
 
                 with open(file_path, "w", encoding="utf-8") as f:
                     json.dump(data, f, ensure_ascii=False, indent=4)
@@ -294,7 +357,12 @@ def main():
                 print(
                     f"INFO: Successfully saved {len(servers_data)} servers to '{file_path}'"
                 )
-                print(f"\nSummary for '{term.title()}':")
+                for server in recently_seen:
+                    print(
+                        f"INFO: Not returned, last seen {server['last_seen']}: "
+                        f"{server.get('name')} ({server.get('id')})"
+                    )
+                print(f"\nSummary for '{folder.title()}':")
                 for i, server in enumerate(servers_data, 1):
                     print(f"{i}. {server.get('name')} - IPv6: {server['ipv6_capable']}")
 
