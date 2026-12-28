@@ -13,6 +13,9 @@ let currentISPData = null;
 let currentFilteredServers = [];
 let currentSort = { column: null, direction: "asc" };
 
+// Public client-side key, restricted by website in the CARTO Basemaps dashboard.
+const CARTO_KEY = "cb1_5wa9_1_8e750010875459ffc4ff187b";
+
 let map = null;
 let tileLayer = null;
 let markers = null;
@@ -118,11 +121,11 @@ function getTileLayer() {
   const isDark = !document.body.classList.contains("light-mode");
   return isDark
     ? {
-        url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+        url: `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`,
         attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
       }
     : {
-        url: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+        url: `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`,
         attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
       };
 }
