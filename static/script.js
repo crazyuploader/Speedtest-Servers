@@ -367,13 +367,13 @@ function loadServers(isp, countryFilter = "", searchTerm = "") {
         server.ipv6_capable === "yes"
           ? '<span class="badge badge-yes">yes</span>'
           : '<span class="badge badge-no">no</span>';
-      const lastSeenBadge = server.last_seen
-        ? ` <span class="badge badge-missing">last seen ${formatDay(server.last_seen)}</span>`
+      const lastSeenNote = server.last_seen
+        ? ` <span class="last-seen">last seen ${formatDay(server.last_seen)}</span>`
         : "";
       tbody.innerHTML += `
-        <tr>
+        <tr${server.last_seen ? ' class="row-missing"' : ""}>
           <td class="cell-mono" style="color:var(--text-muted)">${idx + 1}</td>
-          <td>${highlightText(server.name, searchTerm)}${lastSeenBadge}</td>
+          <td>${highlightText(server.name, searchTerm)}${lastSeenNote}</td>
           <td>${highlightText(server.country, searchTerm)}</td>
           <td>${highlightText(server.sponsor, searchTerm)}</td>
           <td class="cell-mono">${server.id}</td>

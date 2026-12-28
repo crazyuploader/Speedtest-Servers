@@ -704,10 +704,38 @@ body.light-mode .badge-no {
   background: rgba(0, 0, 0, 0.03);
 }
 
-.badge-missing {
-  color: var(--color-amber);
-  border-color: currentColor;
+/* Servers the API has stopped returning */
+#servers tbody .row-missing td {
+  color: var(--text-secondary);
+}
+
+.last-seen {
+  margin-left: 10px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
   white-space: nowrap;
+}
+
+.last-seen::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  vertical-align: middle;
+  animation: missing-pulse 2s ease-out infinite;
+}
+
+@keyframes missing-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-amber) 55%, transparent);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 7px transparent;
+  }
 }
 
 /* Backwards compat */
@@ -975,6 +1003,14 @@ body.light-mode .badge-no {
 
 .server-marker-dot.missing {
   background: var(--color-amber);
+  animation: missing-pulse 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .last-seen::before,
+  .server-marker-dot.missing {
+    animation: none;
+  }
 }
 
 .server-marker-dot:hover {
