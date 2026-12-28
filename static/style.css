@@ -185,9 +185,13 @@ button {
   text-decoration-color: var(--live);
 }
 
-.pick:focus-within {
-  outline: 2px solid var(--live);
-  outline-offset: 4px;
+/* Keyboard focus only; an outline would run into the line above */
+.pick:not(.by-pointer):has(select:focus-visible) {
+  background: var(--water-soft);
+}
+
+.pick:not(.by-pointer):has(select:focus-visible) > span {
+  text-decoration-color: var(--live);
 }
 
 .pick select {

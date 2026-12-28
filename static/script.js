@@ -543,6 +543,12 @@ async function start() {
   });
 }
 
+// Browsers show keyboard focus on a select closed with Escape, even after a click
+document.querySelectorAll(".pick").forEach((pick) => {
+  pick.addEventListener("pointerdown", () => pick.classList.add("by-pointer"));
+  pick.addEventListener("focusout", () => pick.classList.remove("by-pointer"));
+});
+
 let searchTimer;
 searchInput.addEventListener("input", () => {
   clearTimeout(searchTimer);
