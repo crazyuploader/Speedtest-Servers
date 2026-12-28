@@ -76,7 +76,7 @@
       "hostname": "speedtestcal1.airtelbroadband.in",
       "ip_address": {
         "A": "122.187.99.102",
-        "AAAA": "2404:a800:3a00:207::42"
+        "AAAA": "2404:a800:3a00:207::43"
       },
       "ipv6_capable": "yes"
     },
@@ -337,6 +337,26 @@
       "ipv6_capable": "yes"
     },
     {
+      "url": "http://speedtestmng1.airtel.in:8080/speedtest/upload.php",
+      "lat": "12.9141",
+      "lon": "74.8560",
+      "name": "Mangalore",
+      "country": "India",
+      "cc": "IN",
+      "sponsor": "Bharti Airtel Ltd",
+      "id": "52218",
+      "preferred": 0,
+      "isp_id": "46101",
+      "https_functional": 1,
+      "host": "speedtestmng1.airtel.in.prod.hosts.ooklaserver.net:8080",
+      "hostname": "speedtestmng1.airtel.in",
+      "ip_address": {
+        "A": "182.79.18.146",
+        "AAAA": "2404:a800:3a00:1::5d3"
+      },
+      "ipv6_capable": "yes"
+    },
+    {
       "url": "http://speedtestmrt1.airtel.in:8080/speedtest/upload.php",
       "lat": "28.9845",
       "lon": "77.7064",
@@ -371,7 +391,7 @@
       "hostname": "speedtestmoh1.airtelbroadband.in",
       "ip_address": {
         "A": "182.72.80.14",
-        "AAAA": "2404:a800:1a00:801::1b6"
+        "AAAA": "2404:a800:1a00:801::1b4"
       },
       "ipv6_capable": "yes"
     },
@@ -510,7 +530,7 @@
       "hostname": "speedtestrai1.airtelbroadband.in",
       "ip_address": {
         "A": "61.246.51.134",
-        "AAAA": "2404:a800:2a00:204::59"
+        "AAAA": "2404:a800:2a00:204::58"
       },
       "ipv6_capable": "yes"
     },
@@ -635,29 +655,7 @@
       "ipv6_capable": "yes"
     }
   ],
-  "recently_seen": [
-    {
-      "url": "http://speedtestmng1.airtel.in:8080/speedtest/upload.php",
-      "lat": "12.9141",
-      "lon": "74.8560",
-      "name": "Mangalore",
-      "country": "India",
-      "cc": "IN",
-      "sponsor": "Bharti Airtel Ltd",
-      "id": "52218",
-      "preferred": 0,
-      "isp_id": "46101",
-      "https_functional": 1,
-      "host": "speedtestmng1.airtel.in.prod.hosts.ooklaserver.net:8080",
-      "hostname": "speedtestmng1.airtel.in",
-      "ip_address": {
-        "A": "182.79.18.146",
-        "AAAA": "2404:a800:3a00:1::5d3"
-      },
-      "ipv6_capable": "yes",
-      "last_seen": "2026-12-28T09:39:07.863018+05:30"
-    }
-  ],
-  "total_servers": 32,
-  "updated_at": "2026-12-28T11:59:05.226177+05:30"
+  "recently_seen": [],
+  "total_servers": 33,
+  "updated_at": "2026-12-28T12:20:31.611436+05:30"
 }
