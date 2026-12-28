@@ -76,7 +76,7 @@
       "hostname": "speedtestcal1.airtelbroadband.in",
       "ip_address": {
         "A": "122.187.99.102",
-        "AAAA": "2404:a800:3a00:207::41"
+        "AAAA": "2404:a800:3a00:207::42"
       },
       "ipv6_capable": "yes"
     },
@@ -371,7 +371,7 @@
       "hostname": "speedtestmoh1.airtelbroadband.in",
       "ip_address": {
         "A": "182.72.80.14",
-        "AAAA": "2404:a800:1a00:801::1b7"
+        "AAAA": "2404:a800:1a00:801::1b6"
       },
       "ipv6_capable": "yes"
     },
@@ -510,7 +510,7 @@
       "hostname": "speedtestrai1.airtelbroadband.in",
       "ip_address": {
         "A": "61.246.51.134",
-        "AAAA": "2404:a800:2a00:204::58"
+        "AAAA": "2404:a800:2a00:204::59"
       },
       "ipv6_capable": "yes"
     },
@@ -659,5 +659,5 @@
     }
   ],
   "total_servers": 32,
-  "updated_at": "2026-12-28T11:56:16.894822+05:30"
+  "updated_at": "2026-12-28T11:59:05.226177+05:30"
 }
