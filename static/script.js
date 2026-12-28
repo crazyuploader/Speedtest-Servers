@@ -356,6 +356,11 @@ function initializeMap() {
     markRows(e.layer.getAllChildMarkers()),
   );
   clusters.on("mouseout clustermouseout", () => markRows([]));
+  // Safari can start the map before the page is laid out, and phones rotate
+  new ResizeObserver(() => {
+    map.invalidateSize({ animate: false });
+    fitMarkers();
+  }).observe(map.getContainer());
 }
 
 function createMarker(server) {
@@ -384,15 +389,18 @@ function renderMap() {
     (s) => !isNaN(parseFloat(s.lat)) && !isNaN(parseFloat(s.lon)),
   );
   markersById = new Map(located.map((s) => [String(s.id), createMarker(s)]));
-  const markers = [...markersById.values()];
-  clusters.addLayers(markers);
-  if (markers.length) {
-    map.fitBounds(L.latLngBounds(markers.map((m) => m.getLatLng())), {
-      padding: [48, 48],
-      maxZoom: 7,
-      animate: false,
-    });
-  }
+  clusters.addLayers([...markersById.values()]);
+  fitMarkers();
+}
+
+function fitMarkers() {
+  if (!markersById.size) return;
+  const points = [...markersById.values()].map((m) => m.getLatLng());
+  map.fitBounds(L.latLngBounds(points), {
+    padding: [48, 48],
+    maxZoom: 7,
+    animate: false,
+  });
 }
 
 /* ── Linking list rows and map dots ─────────────── */
