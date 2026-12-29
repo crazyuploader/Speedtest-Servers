@@ -61,26 +61,6 @@
       "ipv6_capable": "yes"
     },
     {
-      "url": "http://speedtestcal1.airtelbroadband.in:8080/speedtest/upload.php",
-      "lat": "11.2588",
-      "lon": "75.7804",
-      "name": "Calicut",
-      "country": "India",
-      "cc": "IN",
-      "sponsor": "Bharti Airtel Ltd",
-      "id": "52217",
-      "preferred": 0,
-      "isp_id": "46101",
-      "https_functional": 1,
-      "host": "speedtestcal1.airtelbroadband.in.prod.hosts.ooklaserver.net:8080",
-      "hostname": "speedtestcal1.airtelbroadband.in",
-      "ip_address": {
-        "A": "122.187.99.102",
-        "AAAA": "2404:a800:3a00:207::42"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
       "url": "http://speedtestchv1.airtel.in:8080/speedtest/upload.php",
       "lat": "19.1075",
       "lon": "72.9018",
@@ -391,7 +371,7 @@
       "hostname": "speedtestmoh1.airtelbroadband.in",
       "ip_address": {
         "A": "182.72.80.14",
-        "AAAA": "2404:a800:1a00:801::1b5"
+        "AAAA": "2404:a800:1a00:801::1b4"
       },
       "ipv6_capable": "yes"
     },
@@ -511,26 +491,6 @@
       "ip_address": {
         "A": "182.78.249.222",
         "AAAA": "2404:a800:2a00:101::12e"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
-      "url": "http://speedtestrai1.airtelbroadband.in:8080/speedtest/upload.php",
-      "lat": "21.1797",
-      "lon": "81.7787",
-      "name": "Raipur",
-      "country": "India",
-      "cc": "IN",
-      "sponsor": "Airtel Broadband",
-      "id": "49376",
-      "preferred": 0,
-      "isp_id": "46101",
-      "https_functional": 1,
-      "host": "speedtestrai1.airtelbroadband.in.prod.hosts.ooklaserver.net:8080",
-      "hostname": "speedtestrai1.airtelbroadband.in",
-      "ip_address": {
-        "A": "61.246.51.134",
-        "AAAA": "2404:a800:2a00:204::58"
       },
       "ipv6_capable": "yes"
     },
@@ -655,7 +615,50 @@
       "ipv6_capable": "yes"
     }
   ],
-  "recently_seen": [],
-  "total_servers": 33,
-  "updated_at": "2026-12-28T12:40:01.669900+05:30"
+  "recently_seen": [
+    {
+      "url": "http://speedtestcal1.airtelbroadband.in:8080/speedtest/upload.php",
+      "lat": "11.2588",
+      "lon": "75.7804",
+      "name": "Calicut",
+      "country": "India",
+      "cc": "IN",
+      "sponsor": "Bharti Airtel Ltd",
+      "id": "52217",
+      "preferred": 0,
+      "isp_id": "46101",
+      "https_functional": 1,
+      "host": "speedtestcal1.airtelbroadband.in.prod.hosts.ooklaserver.net:8080",
+      "hostname": "speedtestcal1.airtelbroadband.in",
+      "ip_address": {
+        "A": "122.187.99.102",
+        "AAAA": "2404:a800:3a00:207::42"
+      },
+      "ipv6_capable": "yes",
+      "last_seen": "2026-12-28T12:40:01.669900+05:30"
+    },
+    {
+      "url": "http://speedtestrai1.airtelbroadband.in:8080/speedtest/upload.php",
+      "lat": "21.1797",
+      "lon": "81.7787",
+      "name": "Raipur",
+      "country": "India",
+      "cc": "IN",
+      "sponsor": "Airtel Broadband",
+      "id": "49376",
+      "preferred": 0,
+      "isp_id": "46101",
+      "https_functional": 1,
+      "host": "speedtestrai1.airtelbroadband.in.prod.hosts.ooklaserver.net:8080",
+      "hostname": "speedtestrai1.airtelbroadband.in",
+      "ip_address": {
+        "A": "61.246.51.134",
+        "AAAA": "2404:a800:2a00:204::58"
+      },
+      "ipv6_capable": "yes",
+      "last_seen": "2026-12-28T12:40:01.669900+05:30"
+    }
+  ],
+  "total_servers": 31,
+  "updated_at": "2026-12-29T10:59:00.339692+05:30"
 }
