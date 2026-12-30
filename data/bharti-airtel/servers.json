@@ -61,6 +61,26 @@
       "ipv6_capable": "yes"
     },
     {
+      "url": "http://speedtestcal1.airtelbroadband.in:8080/speedtest/upload.php",
+      "lat": "11.2588",
+      "lon": "75.7804",
+      "name": "Calicut",
+      "country": "India",
+      "cc": "IN",
+      "sponsor": "Bharti Airtel Ltd",
+      "id": "52217",
+      "preferred": 0,
+      "isp_id": "46101",
+      "https_functional": 1,
+      "host": "speedtestcal1.airtelbroadband.in.prod.hosts.ooklaserver.net:8080",
+      "hostname": "speedtestcal1.airtelbroadband.in",
+      "ip_address": {
+        "A": "122.187.99.102",
+        "AAAA": "2404:a800:3a00:207::43"
+      },
+      "ipv6_capable": "yes"
+    },
+    {
       "url": "http://speedtestchv1.airtel.in:8080/speedtest/upload.php",
       "lat": "19.1075",
       "lon": "72.9018",
@@ -357,25 +377,6 @@
       "ipv6_capable": "yes"
     },
     {
-      "url": "http://speedtestmoh1.airtelbroadband.in:8080/speedtest/upload.php",
-      "lat": "30.7800",
-      "lon": "76.6900",
-      "name": "Mohali",
-      "country": "India",
-      "cc": "IN",
-      "sponsor": "Airtel Broadband",
-      "id": "49056",
-      "preferred": 0,
-      "isp_id": "46101",
-      "host": "speedtestmoh1.airtelbroadband.in:8080",
-      "hostname": "speedtestmoh1.airtelbroadband.in",
-      "ip_address": {
-        "A": "182.72.80.14",
-        "AAAA": "2404:a800:1a00:801::1b4"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
       "url": "http://speedtestmrd1.airtel.in:8080/speedtest/upload.php",
       "lat": "28.8386",
       "lon": "78.7733",
@@ -617,25 +618,24 @@
   ],
   "recently_seen": [
     {
-      "url": "http://speedtestcal1.airtelbroadband.in:8080/speedtest/upload.php",
-      "lat": "11.2588",
-      "lon": "75.7804",
-      "name": "Calicut",
+      "url": "http://speedtestmoh1.airtelbroadband.in:8080/speedtest/upload.php",
+      "lat": "30.7800",
+      "lon": "76.6900",
+      "name": "Mohali",
       "country": "India",
       "cc": "IN",
-      "sponsor": "Bharti Airtel Ltd",
-      "id": "52217",
+      "sponsor": "Airtel Broadband",
+      "id": "49056",
       "preferred": 0,
       "isp_id": "46101",
-      "https_functional": 1,
-      "host": "speedtestcal1.airtelbroadband.in.prod.hosts.ooklaserver.net:8080",
-      "hostname": "speedtestcal1.airtelbroadband.in",
+      "host": "speedtestmoh1.airtelbroadband.in:8080",
+      "hostname": "speedtestmoh1.airtelbroadband.in",
       "ip_address": {
-        "A": "122.187.99.102",
-        "AAAA": "2404:a800:3a00:207::42"
+        "A": "182.72.80.14",
+        "AAAA": "2404:a800:1a00:801::1b4"
       },
       "ipv6_capable": "yes",
-      "last_seen": "2026-12-28T12:40:01.669900+05:30"
+      "last_seen": "2026-12-29T10:59:00.339692+05:30"
     },
     {
       "url": "http://speedtestrai1.airtelbroadband.in:8080/speedtest/upload.php",
@@ -660,5 +660,5 @@
     }
   ],
   "total_servers": 31,
-  "updated_at": "2026-12-29T10:59:00.339692+05:30"
+  "updated_at": "2026-12-30T09:58:04.554859+05:30"
 }
