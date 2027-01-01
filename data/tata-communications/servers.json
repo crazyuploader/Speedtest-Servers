@@ -81,26 +81,6 @@
       "ipv6_capable": "yes"
     },
     {
-      "url": "http://ookla.ct8.as6453.net:8080/speedtest/upload.php",
-      "lat": "41.8832",
-      "lon": "-87.6324",
-      "name": "Chicago, IL",
-      "country": "United States",
-      "cc": "US",
-      "sponsor": "Tata Communications",
-      "id": "73612",
-      "preferred": 0,
-      "isp_id": "153428",
-      "https_functional": 1,
-      "host": "ookla.ct8.as6453.net.prod.hosts.ooklaserver.net:8080",
-      "hostname": "ookla.ct8.as6453.net",
-      "ip_address": {
-        "A": "63.243.129.46",
-        "AAAA": "2001:5a0:40:201::90c4"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
       "url": "http://ookla.dt8.as6453.net:8080/speedtest/upload.php",
       "lat": "32.7767",
       "lon": "-96.7970",
@@ -360,7 +340,29 @@
       "ipv6_capable": "yes"
     }
   ],
-  "recently_seen": [],
-  "total_servers": 18,
-  "updated_at": "2026-12-31T10:09:01.514843+05:30"
+  "recently_seen": [
+    {
+      "url": "http://ookla.ct8.as6453.net:8080/speedtest/upload.php",
+      "lat": "41.8832",
+      "lon": "-87.6324",
+      "name": "Chicago, IL",
+      "country": "United States",
+      "cc": "US",
+      "sponsor": "Tata Communications",
+      "id": "73612",
+      "preferred": 0,
+      "isp_id": "153428",
+      "https_functional": 1,
+      "host": "ookla.ct8.as6453.net.prod.hosts.ooklaserver.net:8080",
+      "hostname": "ookla.ct8.as6453.net",
+      "ip_address": {
+        "A": "63.243.129.46",
+        "AAAA": "2001:5a0:40:201::90c4"
+      },
+      "ipv6_capable": "yes",
+      "last_seen": "2026-12-31T10:09:01.514843+05:30"
+    }
+  ],
+  "total_servers": 17,
+  "updated_at": "2027-01-01T10:24:14.569978+05:30"
 }
