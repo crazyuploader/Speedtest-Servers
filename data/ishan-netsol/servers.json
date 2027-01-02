@@ -121,26 +121,6 @@
       "ipv6_capable": "yes"
     },
     {
-      "url": "http://rajkot-speedtest.ishancloud.com:8080/speedtest/upload.php",
-      "lat": "22.3000",
-      "lon": "70.7833",
-      "name": "Rajkot",
-      "country": "India",
-      "cc": "IN",
-      "sponsor": "Ishan Netsol Pvt Ltd",
-      "id": "48325",
-      "preferred": 0,
-      "isp_id": "27544",
-      "https_functional": 1,
-      "host": "rajkot-speedtest.ishancloud.com.prod.hosts.ooklaserver.net:8080",
-      "hostname": "rajkot-speedtest.ishancloud.com",
-      "ip_address": {
-        "A": "119.160.192.77",
-        "AAAA": "2405:f600:1:2d::5"
-      },
-      "ipv6_capable": "yes"
-    },
-    {
       "url": "http://ranchi-speedtest.ishancloud.com:8080/speedtest/upload.php",
       "lat": "23.3441",
       "lon": "85.3096",
@@ -181,7 +161,29 @@
       "ipv6_capable": "yes"
     }
   ],
-  "recently_seen": [],
-  "total_servers": 9,
-  "updated_at": "2027-01-01T10:23:23.461777+05:30"
+  "recently_seen": [
+    {
+      "url": "http://rajkot-speedtest.ishancloud.com:8080/speedtest/upload.php",
+      "lat": "22.3000",
+      "lon": "70.7833",
+      "name": "Rajkot",
+      "country": "India",
+      "cc": "IN",
+      "sponsor": "Ishan Netsol Pvt Ltd",
+      "id": "48325",
+      "preferred": 0,
+      "isp_id": "27544",
+      "https_functional": 1,
+      "host": "rajkot-speedtest.ishancloud.com.prod.hosts.ooklaserver.net:8080",
+      "hostname": "rajkot-speedtest.ishancloud.com",
+      "ip_address": {
+        "A": "119.160.192.77",
+        "AAAA": "2405:f600:1:2d::5"
+      },
+      "ipv6_capable": "yes",
+      "last_seen": "2027-01-01T10:23:23.461777+05:30"
+    }
+  ],
+  "total_servers": 8,
+  "updated_at": "2027-01-02T09:53:11.798768+05:30"
 }
